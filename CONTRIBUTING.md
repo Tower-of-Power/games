@@ -2,8 +2,8 @@
 
 Search existing issues by SHA-1 before posting. Add a report to the canonical
 issue using `templates/test-report.md`. Intake report issues are closed with a
-canonical reference after incorporation. All metadata/code contributions are MIT.
-**Never attach ROMs or BIOS**, disc images, dumps, assets, raw logs, captures,
+canonical reference after incorporation. Original documentation/code contributions are MIT; hosted contributions retain their recorded licences/permissions.
+**Never attach ROMs or BIOS**, disc images, dumps, unapproved assets, raw logs,
 private paths or links to private reports. Maintainers remove prohibited uploads.
 
 ## Dump identity and thread boundaries
@@ -14,9 +14,8 @@ or mass-download games to fill them. Only normalized cartridge bytes are hashed;
 never ZIP/7z bytes. Normalize copier headers/interleaving before hashing.
 Disc identity remains reserved until documented.
 
-One issue represents a distinct game/dump family. Hacks, recolors, translations
-and other modifications **always have separate issues**, using `kind:hack` or
-`kind:homebrew`/`kind:aftermarket` as appropriate. Never place a modification in
+One issue represents a system + game + region, with multiple revisions/dumps. Hacks, recolors, translations
+and other modifications **always have separate issues**, using `kind:hack` for hacks, recolors and translations; add other applicable kinds. Never place a modification in
 the original game's thread. Keep distinct revisions explicit. List good dump
 hashes; mark known bad dumps explicitly as bad. Do not infer identity or behavior
 from a similar title, serial or region. Never silently approve another hash.
@@ -81,7 +80,9 @@ attachments are never fetched.
 
 ## Validation and publication
 
-Run `python3 -m unittest discover -s tests`. For a live read-only export, run
+Install Python 3.11+ dependencies with `python3 -m pip install -r requirements.txt`,
+then run `python3 -m unittest discover -s tests`. Run both export scripts into the
+same temporary site directory to generate all four catalogue families. For a live read-only export, run
 `python3 scripts/export-compat.py --output /tmp/compat-site` with gh authentication,
 then delete that output. Validation rejects conflicting hashes, unsupported
 classes, invalid evidence/state combinations, malformed metadata and untrusted
@@ -91,3 +92,15 @@ keeps the previous deployment intact. All systems publish in one Pages artifact.
 Schema v1 additive optional fields are compatible; breaking changes require a
 new endpoint and migration period. Consumers should keep their last valid cache
 if a newer schema is unsupported. Dates are source metadata, not build clocks.
+
+
+## Games repository additions
+
+Use `[SYS] Game (Region)`; omit `(World)` and all revision/language/other flags.
+Keep full catalogue names and hashes per dump in the body. Group by system, game
+and region; never group a translation, recolor or hack with an original.
+Media and patches are allowed only through the reviewed [media](media/README.md)
+and [hacks](hacks/README.md) layouts; this exception supersedes the blanket
+attachment prohibition for those curated assets only. Cheats follow
+[their TOML contract](cheats/README.md). Never submit ROMs or patched ROMs.
+Author objections remove the hack from the catalogue; the owner handles permissions.

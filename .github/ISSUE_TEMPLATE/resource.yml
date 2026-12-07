@@ -1,0 +1,24 @@
+name: Media or cheats
+description: Propose curated media or ROM-validated cheat metadata
+body:
+  - type: markdown
+    attributes:
+      value: "Use media/ or cheats/ layouts and their schemas. Media: hosted front cover, optional back/cart, native title screen and up to five screenshots. Cheats: Game Genie / PAR / RAM codes validated against the exact ROM hash. Never upload ROMs, BIOS or dumps."
+  - type: textarea
+    id: identity
+    attributes:
+      label: System, game, canonical ROM SHA-1 and existing issue
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source, licence/permission and proposed files or codes
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Native screenshot mode or cheat validation evidence for this exact ROM hash
+    validations:
+      required: true

@@ -17,7 +17,7 @@ STATES = {'perfect', 'playable', 'ingame', 'intro', 'loads', 'nothing', 'unteste
 CLASSES = {'ok', 'hypotheses', 'device_stop', 'stuck', 'no_picture', 'black',
            'load_error', 'needs_board_profile', 'skipped'}
 REGIONS = {'usa', 'europe', 'japan', 'brazil', 'korea', 'asia', 'world'}
-REPO = 'Tower-of-Power/game-compatibility'
+REPO = 'Tower-of-Power/games'
 URL = f'https://github.com/{REPO}/issues/'
 
 
@@ -218,9 +218,10 @@ def main():
         (compat / f'{system}.json').write_text(json.dumps(snapshot, ensure_ascii=False,
             indent=2, sort_keys=True) + '\n')
     (args.output / '.nojekyll').touch()
-    (args.output / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Tower of Power compatibility</title><h1>Tower of Power compatibility JSON v1</h1>' +
+    (args.output / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Tower of Power games</title><h1>Tower of Power games JSON v1</h1>' +
         ''.join(f'<p><a href="compat/{s}.json">{s}.json</a></p>' for s in SYSTEMS) +
-        f'<p><a href="https://github.com/{REPO}">Reports and data license</a></p>')
+        ''.join(f'<p><a href="index/{kind}/{s}.json">{kind}/{s}.json</a></p>' for kind in ('media', 'cheats', 'hacks') for s in SYSTEMS) +
+        f'<p><a href="https://github.com/{REPO}">Reports, data and permissions</a></p>')
     print(json.dumps({s: len(v['games']) for s, v in snapshots.items()}, sort_keys=True))
 
 

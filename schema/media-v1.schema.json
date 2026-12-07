@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "permission",
+    "front",
+    "title",
+    "screenshots"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "permission": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "front": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+\\.png$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+\\.png$"
+    },
+    "screenshots": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]+\\.png$"
+      }
+    },
+    "back": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+\\.png$"
+    },
+    "cart": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+\\.png$"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

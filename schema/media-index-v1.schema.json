@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "system",
+    "games"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "system": {
+      "enum": [
+        "md",
+        "32x",
+        "mcd",
+        "sms",
+        "gg",
+        "sg1000",
+        "32x-cd",
+        "mega-ld",
+        "gen-msu",
+        "gen-mdplus",
+        "full-tower"
+      ]
+    },
+    "games": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "data",
+            "url"
+          ],
+          "properties": {
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema_version",
+                "source",
+                "permission",
+                "front",
+                "title",
+                "screenshots"
+              ],
+              "properties": {
+                "schema_version": {
+                  "const": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "permission": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "front": {
+                  "type": "string",
+                  "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                },
+                "title": {
+                  "type": "string",
+                  "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                },
+                "screenshots": {
+                  "type": "array",
+                  "maxItems": 5,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                  }
+                },
+                "back": {
+                  "type": "string",
+                  "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                },
+                "cart": {
+                  "type": "string",
+                  "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                }
+              }
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

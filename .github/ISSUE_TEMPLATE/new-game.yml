@@ -1,9 +1,10 @@
 name: Game entry
 description: Add a missing canonical game
+title: "[GEN] Game (Region)"
 body:
   - type: markdown
     attributes:
-      value: "Search SHA-1 first. Modifications (hacks, recolors, translations) always need their own issue with kind:hack or homebrew/aftermarket; never reuse the original thread. List good hashes and identify bad dumps. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
+      value: "Title: [SYS] Game (Region); omit World and revision/language flags. One issue per system+game+region; put all revisions and full catalogue names in the body. Search SHA-1 first. Modifications (hacks, recolors, translations) always need their own issue with kind:hack or homebrew/aftermarket; never reuse the original thread. List good hashes and identify bad dumps. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
   - type: textarea
     id: title
     attributes:
@@ -39,5 +40,5 @@ body:
     attributes:
       label: Reporting rules
       options:
-        - label: I searched for duplicates and will never attach ROMs or BIOS or other game content.
+        - label: I searched for duplicates and will never attach ROMs or BIOS or unapproved game content (curated media/patches use repository metadata).
           required: true

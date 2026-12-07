@@ -1,12 +1,33 @@
-# Tower of Power game compatibility
+# Tower of Power games
 
-Public compatibility reports and SHA-1-keyed JSON for Tower of Power. One issue
-per distinct game/dump family; exact editions can behave differently. All data,
-documentation and tooling in this repository are MIT licensed.
+Compatibility issues, hosted media, validated cheats and hosted hack patches for
+Tower of Power. One compatibility issue per **system + game + region**, with
+multiple revisions/dumps and their hashes inside it. Exact editions can behave
+differently. Tooling and original documentation are MIT licensed; media, cheats
+and patches retain the licences/permissions recorded in their metadata.
+
+Issue title: `[SYS] Game (Region)`. SYS is GEN, SMS, GG, SG-1000, MCD, 32X,
+32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS or FULL-TOWER. World omits the suffix:
+`[GEN] 3 Block Match`; multiple regions retain their list: `(USA, Europe)`.
+Remove revision/version, language and other parenthesized flags from the title;
+preserve the full No-Intro name per dump in the body and applicable labels.
+Hacks, recolors and translations always have their own issue, labelled `kind:hack`.
+
+| Part | Source | Pages JSON per system |
+| --- | --- | --- |
+| Compatibility | Canonical issues and curated records | `compat/<system>.json` |
+| Hosted covers, title screen, up to 5 screenshots | [media/<system>/<sha1>/](media/README.md) | `index/media/<system>.json` |
+| Validated Game Genie / PAR / RAM codes | [cheats/<system>/<sha1>.toml](cheats/README.md) | `index/cheats/<system>.json` |
+| Hosted IPS/BPS/UPS patch plus hack.toml | [hacks/<system>/<base-sha1>/<hack-id>/](hacks/README.md) | `index/hacks/<system>.json` |
+
+Every index has `schema_version`, `system`, and `games` keyed by full SHA-1;
+asset indices map each hash to an array of `{data, url}` source records. See
+[schema/](schema/) for contracts for parsed TOML, media metadata and JSON exports.
+All eleven systems publish all four endpoints, including empty indices.
 
 **Never attach ROMs or BIOS.** Do not upload disc images, dumps, extracted assets,
-raw logs, captures, private paths or links to private reports. Publish catalogue
-titles, checksums, file sizes and concise observations only.
+raw logs, private paths or links to private reports. Curated box art, native
+screenshots and permission-reviewed patches belong in the documented hosted directories.
 
 ## States and evidence
 
@@ -45,14 +66,15 @@ canonical issue number; maintainers incorporate it and close the duplicate intak
 For **each dump**, include **CRC32, MD5, SHA-1 and file size in bytes**. If unavailable,
 write **pending** and a TODO; never guess or mass-download to complete metadata.
 Include emulator version/full commit, OS, configuration, reproduction, observed
-progress and expected result. The initial journals retained SHA-1 only; their
-CRC32, MD5 and size are explicitly pending.
+progress and expected result. The initial journals retained SHA-1 only; the five pilot
+CRC32, MD5 and sizes have now been measured from the exact SHA-1-matched ROMs.
+Unmeasured historical entries remain pending.
 
 Hacks, recolors, translations and other modifications **always get their own
-issue**, tagged `kind:hack` (or `kind:homebrew`/`kind:aftermarket` as appropriate).
+issue**, tagged `kind:hack`, plus other applicable kind labels.
 Never reuse the original game's thread. Within the same unmodified family, list
 the good dump hashes and explicitly note a known bad dump as bad; do not silently
-treat it as an equivalent good edition. Do not group by base title alone.
+treat it as an equivalent good edition. Group unmodified revisions by system, game and region; preserve their full dump names.
 
 ## Labels
 
@@ -70,8 +92,8 @@ replace a human state.
 
 ## Public JSON v1
 
-Stable endpoint: `https://tower-of-power.github.io/game-compatibility/compat/<system>.json`.
-[MD JSON](https://tower-of-power.github.io/game-compatibility/compat/md.json).
+Stable endpoint: `https://tower-of-power.github.io/games/compat/<system>.json`.
+[MD JSON](https://tower-of-power.github.io/games/compat/md.json).
 Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase,
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
@@ -92,14 +114,14 @@ build and preserves the last deployed snapshot. Generation is deterministic;
 never generation time or unrelated discussion edits.
 
 The Action rebuilds all systems on issue/comment events and daily, then publishes
-one Pages artifact. This is data publication, not an emulator CI gate. There is
-no game content or emulator source here. See [contributing](CONTRIBUTING.md).
+one Pages artifact. This is data publication, not an emulator CI gate. The Action also validates the three hosted catalogues and copies only listed
+assets into the same atomic Pages artifact. There are no ROMs or emulator source here. See [contributing](CONTRIBUTING.md).
 
 ## Resumo em português
 
-Uma issue por família de jogo/dump; hacks, traduções e recolorações sempre têm
+Uma issue por sistema, jogo e região, reunindo revisões; hacks, traduções e recolorações sempre têm
 issue própria. Informe CRC32, MD5, SHA-1 e tamanho por dump; ausentes ficam
 `pending` com TODO. IA só marca o progresso comprovado: este sweep sem conferir
 título/Start chega no máximo a `loads`, e falhas de boot são `nothing`.
 Playable/perfect exigem uma partida completa com evidência gravada. Nunca anexe
-ROMs ou BIOS, discos, dumps ou assets. Dados e ferramentas sob licença MIT.
+ROMs ou BIOS, discos ou dumps. Mídia e patches curados seguem suas permissões; ferramentas e documentação original sob licença MIT.

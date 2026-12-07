@@ -1,0 +1,26 @@
+name: Hack / translation / recolor
+description: Request a separate hack entry and hosted patch
+title: "[GEN] Hack name (Region)"
+labels: ["kind:hack"]
+body:
+  - type: markdown
+    attributes:
+      value: "Every hack has its own issue. Use [SYS] Game (Region), omit World and flags. Submit only the patch and metadata through the hacks/ layout; never upload a ROM or patched ROM. The owner handles permissions; author objections remove the listing."
+  - type: textarea
+    id: identity
+    attributes:
+      label: System, base title, base CRC32 / MD5 / SHA-1 / byte size, result hashes / size
+    validations:
+      required: true
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Hack name, author, version, description, patch format and patch SHA-1
+    validations:
+      required: true
+  - type: textarea
+    id: permission
+    attributes:
+      label: Licence or permission to host patch, public source and screenshots
+    validations:
+      required: true

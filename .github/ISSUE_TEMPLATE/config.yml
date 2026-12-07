@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Reporting and attachment rules
-    url: https://github.com/Tower-of-Power/game-compatibility/blob/main/CONTRIBUTING.md
+    url: https://github.com/Tower-of-Power/games/blob/main/CONTRIBUTING.md
     about: Never attach ROMs or BIOS, disc images, dumps or extracted assets.

@@ -1,4 +1,4 @@
-name: Publish compatibility data
+name: Publish games data
 on:
   issues:
     types: [opened, edited, labeled, unlabeled, closed, reopened, deleted, transferred]
@@ -10,7 +10,7 @@ on:
     - cron: '17 6 * * *'
   workflow_dispatch:
 concurrency:
-  group: compatibility-pages
+  group: games-pages
   cancel-in-progress: false
 permissions: {}
 jobs:
@@ -24,12 +24,16 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Install schema validator
+        run: python3 -m pip install jsonschema==4.25.1
       - name: Validate exporter
         run: python3 -m unittest discover -s tests
       - name: Rebuild all systems
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/export-compat.py --output /tmp/compat-site
+        run: |
+          python3 scripts/export-compat.py --output /tmp/compat-site
+          python3 scripts/export-assets.py --output /tmp/compat-site
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: /tmp/compat-site

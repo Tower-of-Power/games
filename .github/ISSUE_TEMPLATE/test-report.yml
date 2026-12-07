@@ -63,5 +63,5 @@ body:
     attributes:
       label: Reporting rules
       options:
-        - label: I searched for duplicates and will never attach ROMs or BIOS or other game content.
+        - label: I searched for duplicates and will never attach ROMs or BIOS or unapproved game content (curated media/patches use repository metadata).
           required: true
