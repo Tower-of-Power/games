@@ -1,0 +1,67 @@
+name: Test report
+description: Intake report; prefer commenting on the canonical game issue
+body:
+  - type: markdown
+    attributes:
+      value: "Search SHA-1 first. Modifications (hacks, recolors, translations) always need their own issue with kind:hack or homebrew/aftermarket; never reuse the original thread. List good hashes and identify bad dumps. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
+  - type: textarea
+    id: canonical
+    attributes:
+      label: Canonical game issue number (comment there when possible)
+    validations:
+      required: true
+  - type: textarea
+    id: hash
+    attributes:
+      label: Dump identity per dump (CRC32, MD5, SHA-1, file size in bytes; pending plus TODO if unknown)
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Hardware system
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: Emulator version
+    validations:
+      required: true
+  - type: textarea
+    id: commit
+    attributes:
+      label: Emulator full commit
+    validations:
+      required: true
+  - type: textarea
+    id: os
+    attributes:
+      label: OS and architecture
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration, active hypotheses and controls
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction, fields run, progress, title/Start check and recorded playthrough evidence
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Reporting rules
+      options:
+        - label: I searched for duplicates and will never attach ROMs or BIOS or other game content.
+          required: true

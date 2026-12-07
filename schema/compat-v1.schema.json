@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compatibility snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "system",
+    "games"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "system": {
+      "enum": [
+        "md",
+        "32x",
+        "mcd",
+        "sms",
+        "gg",
+        "sg1000",
+        "32x-cd",
+        "mega-ld",
+        "gen-msu",
+        "gen-mdplus",
+        "full-tower"
+      ]
+    },
+    "games": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{40}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state",
+          "auto_class",
+          "title",
+          "issue_number",
+          "issue_url",
+          "updated_at",
+          "serial",
+          "regions",
+          "human_build",
+          "auto_build",
+          "evidence",
+          "auto_stale",
+          "tested_by",
+          "crc32",
+          "md5",
+          "size_bytes",
+          "auto_version",
+          "auto_fields",
+          "auto_observed"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "perfect",
+              "playable",
+              "ingame",
+              "intro",
+              "loads",
+              "nothing",
+              "untested"
+            ]
+          },
+          "auto_class": {
+            "enum": [
+              "ok",
+              "hypotheses",
+              "device_stop",
+              "stuck",
+              "no_picture",
+              "black",
+              "load_error",
+              "needs_board_profile",
+              "skipped",
+              null
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issue_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "issue_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "serial": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "usa",
+                "europe",
+                "japan",
+                "brazil",
+                "korea",
+                "asia",
+                "world"
+              ]
+            }
+          },
+          "human_build": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "auto_build": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "auto_stale": {
+            "type": "boolean"
+          },
+          "tested_by": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "ai",
+                "human"
+              ]
+            }
+          },
+          "crc32": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              }
+            ]
+          },
+          "md5": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              }
+            ]
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "type": "integer",
+                "minimum": 1
+              }
+            ]
+          },
+          "auto_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "auto_fields": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "auto_observed": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "picture",
+              "audio",
+              "title_checked",
+              "start_checked"
+            ],
+            "properties": {
+              "picture": {
+                "type": "boolean"
+              },
+              "audio": {
+                "type": "boolean"
+              },
+              "title_checked": {
+                "type": "boolean"
+              },
+              "start_checked": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "name": "sys:gg",
+    "color": "1d76db",
+    "description": "sys: gg"
+  },
+  {
+    "name": "sys:sms",
+    "color": "1d76db",
+    "description": "sys: sms"
+  },
+  {
+    "name": "sys:sg1000",
+    "color": "1d76db",
+    "description": "sys: sg1000"
+  },
+  {
+    "name": "sys:gen",
+    "color": "1d76db",
+    "description": "sys: gen"
+  },
+  {
+    "name": "sys:mcd",
+    "color": "1d76db",
+    "description": "sys: mcd"
+  },
+  {
+    "name": "sys:32x",
+    "color": "1d76db",
+    "description": "sys: 32x"
+  },
+  {
+    "name": "sys:32x-cd",
+    "color": "1d76db",
+    "description": "sys: 32x-cd"
+  },
+  {
+    "name": "sys:mega-ld",
+    "color": "1d76db",
+    "description": "sys: mega-ld"
+  },
+  {
+    "name": "sys:gen-msu",
+    "color": "1d76db",
+    "description": "sys: gen-msu"
+  },
+  {
+    "name": "sys:gen-mdplus",
+    "color": "1d76db",
+    "description": "sys: gen-mdplus"
+  },
+  {
+    "name": "sys:full-tower",
+    "color": "1d76db",
+    "description": "Games that use the full cartridge-based hardware stack"
+  },
+  {
+    "name": "state:perfect",
+    "color": "0e8a16",
+    "description": "state: perfect"
+  },
+  {
+    "name": "state:playable",
+    "color": "0e8a16",
+    "description": "state: playable"
+  },
+  {
+    "name": "state:ingame",
+    "color": "0e8a16",
+    "description": "state: ingame"
+  },
+  {
+    "name": "state:intro",
+    "color": "0e8a16",
+    "description": "state: intro"
+  },
+  {
+    "name": "state:loads",
+    "color": "0e8a16",
+    "description": "state: loads"
+  },
+  {
+    "name": "state:nothing",
+    "color": "0e8a16",
+    "description": "state: nothing"
+  },
+  {
+    "name": "state:untested",
+    "color": "0e8a16",
+    "description": "state: untested"
+  },
+  {
+    "name": "tested-by:ai",
+    "color": "5319e7",
+    "description": "tested-by: ai"
+  },
+  {
+    "name": "tested-by:human",
+    "color": "5319e7",
+    "description": "tested-by: human"
+  },
+  {
+    "name": "kind:retail",
+    "color": "c5def5",
+    "description": "kind: retail"
+  },
+  {
+    "name": "kind:aftermarket",
+    "color": "c5def5",
+    "description": "kind: aftermarket"
+  },
+  {
+    "name": "kind:homebrew",
+    "color": "c5def5",
+    "description": "kind: homebrew"
+  },
+  {
+    "name": "kind:hack",
+    "color": "c5def5",
+    "description": "kind: hack"
+  },
+  {
+    "name": "kind:proto",
+    "color": "c5def5",
+    "description": "kind: proto"
+  },
+  {
+    "name": "kind:demo",
+    "color": "c5def5",
+    "description": "kind: demo"
+  },
+  {
+    "name": "kind:unlicensed",
+    "color": "c5def5",
+    "description": "kind: unlicensed"
+  },
+  {
+    "name": "region:usa",
+    "color": "fbca04",
+    "description": "region: usa"
+  },
+  {
+    "name": "region:europe",
+    "color": "fbca04",
+    "description": "region: europe"
+  },
+  {
+    "name": "region:japan",
+    "color": "fbca04",
+    "description": "region: japan"
+  },
+  {
+    "name": "region:brazil",
+    "color": "fbca04",
+    "description": "region: brazil"
+  },
+  {
+    "name": "region:korea",
+    "color": "fbca04",
+    "description": "region: korea"
+  },
+  {
+    "name": "region:asia",
+    "color": "fbca04",
+    "description": "region: asia"
+  },
+  {
+    "name": "region:world",
+    "color": "fbca04",
+    "description": "region: world"
+  },
+  {
+    "name": "feat:svp",
+    "color": "bfdadc",
+    "description": "feat: svp"
+  },
+  {
+    "name": "feat:lightgun",
+    "color": "bfdadc",
+    "description": "feat: lightgun"
+  },
+  {
+    "name": "feat:mouse",
+    "color": "bfdadc",
+    "description": "feat: mouse"
+  },
+  {
+    "name": "feat:multitap",
+    "color": "bfdadc",
+    "description": "feat: multitap"
+  },
+  {
+    "name": "feat:6button",
+    "color": "bfdadc",
+    "description": "feat: 6button"
+  },
+  {
+    "name": "feat:sram",
+    "color": "bfdadc",
+    "description": "feat: sram"
+  },
+  {
+    "name": "feat:eeprom",
+    "color": "bfdadc",
+    "description": "feat: eeprom"
+  },
+  {
+    "name": "feat:ssf-mapper",
+    "color": "bfdadc",
+    "description": "feat: ssf-mapper"
+  },
+  {
+    "name": "feat:tmss-quirk",
+    "color": "bfdadc",
+    "description": "feat: tmss-quirk"
+  },
+  {
+    "name": "feat:msu",
+    "color": "bfdadc",
+    "description": "feat: msu"
+  },
+  {
+    "name": "feat:fm-ym2413",
+    "color": "bfdadc",
+    "description": "feat: fm-ym2413"
+  },
+  {
+    "name": "issue:audio",
+    "color": "d73a4a",
+    "description": "issue: audio"
+  },
+  {
+    "name": "issue:graphics",
+    "color": "d73a4a",
+    "description": "issue: graphics"
+  },
+  {
+    "name": "issue:timing",
+    "color": "d73a4a",
+    "description": "issue: timing"
+  },
+  {
+    "name": "issue:save",
+    "color": "d73a4a",
+    "description": "issue: save"
+  },
+  {
+    "name": "issue:input",
+    "color": "d73a4a",
+    "description": "issue: input"
+  },
+  {
+    "name": "issue:crash",
+    "color": "d73a4a",
+    "description": "issue: crash"
+  },
+  {
+    "name": "auto:runs",
+    "color": "d4c5f9",
+    "description": "auto: runs (last sweep raw result; not a playability state)"
+  },
+  {
+    "name": "auto:stuck-boot",
+    "color": "d4c5f9",
+    "description": "auto: stuck-boot (last sweep raw result; not a playability state)"
+  },
+  {
+    "name": "auto:no-picture",
+    "color": "d4c5f9",
+    "description": "auto: no-picture (last sweep raw result; not a playability state)"
+  },
+  {
+    "name": "auto:black",
+    "color": "d4c5f9",
+    "description": "auto: black (last sweep raw result; not a playability state)"
+  },
+  {
+    "name": "auto:vdp-stop",
+    "color": "d4c5f9",
+    "description": "auto: vdp-stop (last sweep raw result; not a playability state)"
+  },
+  {
+    "name": "auto:load-error",
+    "color": "d4c5f9",
+    "description": "auto: load-error (last sweep raw result; not a playability state)"
+  },
+  {
+    "name": "auto:needs-board",
+    "color": "d4c5f9",
+    "description": "auto: needs-board (last sweep raw result; not a playability state)"
+  }
+]

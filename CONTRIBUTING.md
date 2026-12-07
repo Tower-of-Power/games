@@ -1,0 +1,93 @@
+# Contributing
+
+Search existing issues by SHA-1 before posting. Add a report to the canonical
+issue using `templates/test-report.md`. Intake report issues are closed with a
+canonical reference after incorporation. All metadata/code contributions are MIT.
+**Never attach ROMs or BIOS**, disc images, dumps, assets, raw logs, captures,
+private paths or links to private reports. Maintainers remove prohibited uploads.
+
+## Dump identity and thread boundaries
+
+Every game body and report/comment lists **CRC32, MD5, SHA-1 and byte size per
+dump**. Unknown CRC32/MD5/size must say `pending` with a TODO. Do not invent values
+or mass-download games to fill them. Only normalized cartridge bytes are hashed;
+never ZIP/7z bytes. Normalize copier headers/interleaving before hashing.
+Disc identity remains reserved until documented.
+
+One issue represents a distinct game/dump family. Hacks, recolors, translations
+and other modifications **always have separate issues**, using `kind:hack` or
+`kind:homebrew`/`kind:aftermarket` as appropriate. Never place a modification in
+the original game's thread. Keep distinct revisions explicit. List good dump
+hashes; mark known bad dumps explicitly as bad. Do not infer identity or behavior
+from a similar title, serial or region. Never silently approve another hash.
+
+Use the exact labels in `config/labels.json`, with exactly one `sys:*` and one
+conservative `state:*` per canonical issue. Unknown regions get no region label.
+`tested-by:ai` and `tested-by:human` may coexist. `feat:*` and `issue:*` require
+actual evidence. `sys:full-tower` is the full cartridge-based hardware stack.
+
+## Honest state assignment
+
+AI tests set **only the state actually evidenced**, with version/commit, fields
+run, configuration and observed signals in the comment. The current 2,700-field
+sweep did not check a title screen or Start response: it establishes `loads` when
+execution begins, or `nothing` for a boot failure. `intro` requires an actual
+verified title/menu or Start response. AI may use `playable` or `perfect` **only
+with recorded evidence of a full playthrough** (for example a public playthrough
+video), not from screenshots, audio activity, frame counts or `auto:runs`.
+This importer/exporter intentionally cannot promote a short sweep to gameplay
+or completion states. `tested-by:human` identifies human evidence, not perfection.
+
+Raw source classes are retained in comments/JSON. Latest-result labels map
+`ok`/`hypotheses` to `auto:runs`, `stuck` to `auto:stuck-boot`, `no_picture` to
+`auto:no-picture`, `black` to `auto:black`, `device_stop` to `auto:vdp-stop`,
+`load_error` to `auto:load-error`, and `needs_board_profile` to `auto:needs-board`.
+A skip has no raw-result label. These labels never replace a human state.
+
+## Maintainer identity and approval
+
+A canonical issue from a trusted identity author contains the following block
+(the SHA-1 is synthetic). `md` is the JSON/API key for `sys:gen`; other hardware
+keys match their `sys:` label suffix. Empty regions mean pending/unknown.
+
+```text
+<!-- top-identity-v1
+{"schema_version":1,"system":"md","hashes":[{"sha1":"0000000000000000000000000000000000000000","crc32":"pending","md5":"pending","size_bytes":"pending","title":"Synthetic Test (World)","regions":["world"],"serial":null}]}
+-->
+```
+
+TODO: complete pending checksums/size from an approved catalogue or local test.
+One hash belongs to only one canonical issue per system. Close duplicates with a
+structured `duplicate_of` canonical issue number; closing alone does not remove
+an entry. Canonical identities edited by community authors must be transferred
+to an explicitly trusted maintainer identity before publication.
+
+Human approval requires a reviewed `curation` record in `config/trust.json`,
+keyed `md:<sha1>` (or the correct system), containing `state`, `build` (full Git
+commit), `date` (UTC timestamp) and `evidence` (public report comment URLs on the
+canonical issue). These records supply per-hash human states and the human tester
+in JSON. Without an approval, the exact hash uses its evidenced AI state, or
+untested when there is no evidence. Labels summarize an issue and never copy an
+approval across revisions. Preserve old reports and describe regressions.
+
+The importer creates evidenced AI state labels only when creating an issue. On
+existing issues it changes individual `auto:*` labels, adds `tested-by:ai` and
+updates its own single `top-auto-v1` comment. It never rewrites human state,
+`tested-by:human`, title or body. Per-build history stays in the comment;
+observation date determines the latest result, so old imports do not roll it back.
+New hashes on an existing game require manual curation. Authorized GitHub logins
+are explicit; a copied marker is not authority. Comments never execute code and
+attachments are never fetched.
+
+## Validation and publication
+
+Run `python3 -m unittest discover -s tests`. For a live read-only export, run
+`python3 scripts/export-compat.py --output /tmp/compat-site` with gh authentication,
+then delete that output. Validation rejects conflicting hashes, unsupported
+classes, invalid evidence/state combinations, malformed metadata and untrusted
+identity authors. Every system is validated before artifact upload; invalid data
+keeps the previous deployment intact. All systems publish in one Pages artifact.
+
+Schema v1 additive optional fields are compatible; breaking changes require a
+new endpoint and migration period. Consumers should keep their last valid cache
+if a newer schema is unsupported. Dates are source metadata, not build clocks.

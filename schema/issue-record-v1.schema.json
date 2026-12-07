@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Issue identity v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "system",
+    "hashes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "system": {
+      "enum": [
+        "md",
+        "32x",
+        "mcd",
+        "sms",
+        "gg",
+        "sg1000",
+        "32x-cd",
+        "mega-ld",
+        "gen-msu",
+        "gen-mdplus",
+        "full-tower"
+      ]
+    },
+    "hashes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sha1",
+          "title",
+          "regions",
+          "serial",
+          "crc32",
+          "md5",
+          "size_bytes"
+        ],
+        "properties": {
+          "sha1": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regions": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "usa",
+                "europe",
+                "japan",
+                "brazil",
+                "korea",
+                "asia",
+                "world"
+              ]
+            }
+          },
+          "serial": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "crc32": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              }
+            ]
+          },
+          "md5": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              }
+            ]
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "const": "pending"
+              },
+              {
+                "type": "integer",
+                "minimum": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "duplicate_of": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

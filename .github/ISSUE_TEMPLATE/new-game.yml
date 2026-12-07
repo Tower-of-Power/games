@@ -1,0 +1,43 @@
+name: Game entry
+description: Add a missing canonical game
+body:
+  - type: markdown
+    attributes:
+      value: "Search SHA-1 first. Modifications (hacks, recolors, translations) always need their own issue with kind:hack or homebrew/aftermarket; never reuse the original thread. List good hashes and identify bad dumps. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
+  - type: textarea
+    id: title
+    attributes:
+      label: No-Intro title
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Hardware system (use approved sys label)
+    validations:
+      required: true
+  - type: textarea
+    id: hashes
+    attributes:
+      label: Dump identity per dump (CRC32, MD5, SHA-1, file size in bytes; pending plus TODO if unknown)
+    validations:
+      required: true
+  - type: textarea
+    id: regions
+    attributes:
+      label: Regions, revision and serial (unknown is acceptable)
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: Emulator version and commit, or untested
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Reporting rules
+      options:
+        - label: I searched for duplicates and will never attach ROMs or BIOS or other game content.
+          required: true
