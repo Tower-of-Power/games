@@ -119,12 +119,3 @@ never generation time or unrelated discussion edits.
 The Action rebuilds all systems on issue/comment events and daily, then publishes
 one Pages artifact. This is data publication, not an emulator CI gate. The Action also validates the three hosted catalogues and copies only listed
 assets into the same atomic Pages artifact. There are no ROMs or emulator source here. See [contributing](CONTRIBUTING.md).
-
-## Resumo em português
-
-Uma issue por sistema, jogo e região, reunindo revisões; hacks, traduções e recolorações sempre têm
-issue própria. Informe CRC32, MD5, SHA-1 e tamanho por dump; ausentes ficam
-`pending` com TODO. IA só marca o progresso comprovado: este sweep sem conferir
-título/Start chega no máximo a `loads`, e falhas de boot são `nothing`.
-Playable/perfect exigem uma partida completa com evidência gravada. Nunca anexe
-ROMs ou BIOS, discos ou dumps. Mídia e patches curados seguem suas permissões; ferramentas e documentação original sob licença MIT.
