@@ -17,6 +17,8 @@
 - Was a title/menu screen or Start response actually checked? Describe evidence:
 - Steps to reproduce:
 - Expected and observed result:
+- Native gameplay capture URL (required for AI ingame; no ROM or private path):
+- Gameplay configuration and positive field count (required for AI ingame):
 - Suggested evidenced state:
 - Recorded full-playthrough evidence (required for AI playable/perfect):
 

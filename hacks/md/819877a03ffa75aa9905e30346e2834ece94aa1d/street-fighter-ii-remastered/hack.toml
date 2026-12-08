@@ -1,0 +1,24 @@
+schema_version = 1
+id = "street-fighter-ii-remastered"
+name = "Street Fighter II Remastered"
+author = "Pyron"
+version = "1.0"
+description = "Pyron’s description, condensed (released 2020-07-17): “A project in production since 2016 as a laboratory for solutions to this game's and the platform's problems. All art and presentation redone: new HUD, text/fonts, updated player-select map, mini-portraits and portraits with more colours and detail, arcade-style Blanka and Bison portraits, Balrog's Mike Tyson references and colours restored, revised animation frames, new alternative colours in Turbo, new Chun-Li Kikoken, Guile Sonic Boom closer to SSF, all stages redone with new art, objects and animation, endings closer to the arcade. Gameplay fixes: Turbo Bison light Psycho Crusher chip, Turbo Guile Sonic Boom charge time, Dhalsim Yoga Noogie damage. Console censorship removed.”"
+permission = "Hosted by maintainer decision (2026-12); removed on author objection — request via the hack issue."
+game_issue = 6
+issue_number = 7
+screenshots = ["fight-1.png", "fight-2.png"]
+[patch]
+file = "street-fighter-ii-remastered.ips"
+format = "ips"
+sha1 = "63cfdd6ae6fa23b54659575d96d63256186c4566"
+[base]
+sha1 = "819877a03ffa75aa9905e30346e2834ece94aa1d"
+crc32 = "90fe09ae"
+md5 = "0755d95e4b5205974c445720947464bb"
+size_bytes = 3145728
+[result]
+sha1 = "a91d435642f708eaac5fc597e945c936193d29b1"
+crc32 = "fae82b59"
+md5 = "2d24e59db6939e0a320310e4004f8097"
+size_bytes = 3182560
