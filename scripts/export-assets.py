@@ -96,22 +96,44 @@ def collect(root=ROOT):
     return result, files
 
 
+def validate_issues(indices, fetch_issue):
+    seen_issues = set()
+    cache = {}
+    def fetch(number):
+        if number not in cache:
+            cache[number] = fetch_issue(number)
+        return cache[number]
+    for snapshot in indices['hacks'].values():
+        for entries in snapshot['games'].values():
+            for entry in entries:
+                data = entry['data']
+                number = data['issue_number']
+                require(number not in seen_issues, 'each hack needs its own issue')
+                seen_issues.add(number)
+                issue = fetch(number)
+                labels = {label['name'] for label in issue['labels']}
+                system_label = f'sys:{compat.SYSTEM_LABELS[snapshot["system"]]}'
+                require('pull_request' not in issue and 'kind:hack' in labels and
+                        system_label in labels, 'hack issue requires kind:hack and matching system')
+                game = fetch(data['game_issue'])
+                labels = {label['name'] for label in game['labels']}
+                require('pull_request' not in game and 'kind:hack' not in labels and
+                        system_label in labels, 'game_issue must be a non-hack game issue with matching system')
+                identity = compat.block(game.get('body'), 'top-identity-v1')
+                require(identity is not None, 'game_issue requires a game identity')
+                compat.validate_identity(identity)
+                require(identity['system'] == snapshot['system'] and
+                        any(d['sha1'] == data['base']['sha1'] for d in identity['hashes']),
+                        'game_issue must list base.sha1')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     indices, files = collect()  # No output until all assets validate.
-    seen_issues = set()
-    for snapshot in indices['hacks'].values():
-        for entries in snapshot['games'].values():
-            for entry in entries:
-                number = entry['data']['issue_number']
-                require(number not in seen_issues, 'each hack needs its own issue')
-                seen_issues.add(number)
-                issue = json.loads(subprocess.check_output(['gh', 'api', f'repos/{compat.REPO}/issues/{number}'], text=True))
-                labels = {label['name'] for label in issue['labels']}
-                require('pull_request' not in issue and 'kind:hack' in labels and
-                        f'sys:{compat.SYSTEM_LABELS[snapshot["system"]]}' in labels, 'hack issue requires kind:hack and matching system')
+    validate_issues(indices, lambda number: json.loads(subprocess.check_output(
+        ['gh', 'api', f'repos/{compat.REPO}/issues/{number}'], text=True)))
     for kind, systems in indices.items():
         folder = args.output / 'index' / kind
         folder.mkdir(parents=True, exist_ok=True)

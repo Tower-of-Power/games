@@ -45,8 +45,11 @@ An AI sets only the state it actually evidenced. The historical 2,700-field
 (about 45-second) sweep checked image/audio signals but did **not** check a title
 screen, Start response or playthrough. It therefore establishes at most
 `state:loads`, with `state:nothing` on boot failure. A short sweep could establish
-`state:intro` only with an actual title/Start check. AI may claim playable/perfect
-only with recorded evidence of a full playthrough. Image/audio detection and
+`state:intro` only with an actual title/Start check. AI may claim `ingame` with a full commit, positive field count, configuration
+and a public native capture reference showing gameplay in `observed.gameplay`.
+Without gameplay evidence, a title/Start check establishes at most `intro`.
+The current automated contract rejects playable/perfect; a future contract
+would require a recorded full playthrough. Image/audio detection and
 `auto:runs` alone never prove playability.
 
 `tested-by:ai` and `tested-by:human` may coexist. They identify who tested; they

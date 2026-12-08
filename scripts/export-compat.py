@@ -96,12 +96,24 @@ def validate_auto(record, allowed_hashes):
             require(isinstance(item['version'], str) and 0 < len(item['version']) <= 81, 'invalid version')
             validate_dump(item['dump'])
             evidence = item['observed']
-            require(set(evidence) == {'picture', 'audio', 'title_checked', 'start_checked'} and
-                    all(type(v) is bool for v in evidence.values()), 'invalid AI evidence')
+            require({'picture', 'audio', 'title_checked', 'start_checked'} <= set(evidence) <=
+                    {'picture', 'audio', 'title_checked', 'start_checked', 'gameplay'} and
+                    all(type(evidence[k]) is bool for k in ('picture', 'audio', 'title_checked', 'start_checked')), 'invalid AI evidence')
+            gameplay = evidence.get('gameplay')
+            if gameplay is not None:
+                require(isinstance(gameplay, dict) and set(gameplay) == {'configuration', 'capture'},
+                        'gameplay requires configuration and capture')
+                require(isinstance(gameplay['configuration'], str) and gameplay['configuration'].strip(),
+                        'gameplay requires configuration')
+                require(isinstance(gameplay['capture'], str) and re.fullmatch(
+                    r'https://tower-of-power\.github\.io/games/(media|hacks)/[A-Za-z0-9_./-]+\.png',
+                    gameplay['capture']), 'gameplay requires a public native capture reference')
+                require(len(item['build']) == 40 and type(item['fields']) is int and item['fields'] > 0
+                        and evidence['picture'], 'gameplay requires commit, fields and picture')
             # Current short sweeps do not carry recorded full-playthrough evidence.
             expected = ('untested' if item['class'] == 'skipped' else 'nothing'
                         if item['class'] in {'stuck', 'load_error', 'needs_board_profile'} or item['fields'] == 0
-                        else 'intro' if evidence['title_checked'] or evidence['start_checked'] else 'loads')
+                        else 'ingame' if gameplay is not None else 'intro' if evidence['title_checked'] or evidence['start_checked'] else 'loads')
             require(item['state'] == expected, 'AI state exceeds recorded evidence')
             require(item['build'] not in builds, 'duplicate observation build')
             builds.add(item['build'])

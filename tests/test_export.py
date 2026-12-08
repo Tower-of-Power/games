@@ -109,3 +109,30 @@ class ExportTests(unittest.TestCase):
         self.comment['body'] = marker('top-auto-v1', self.auto)
         with self.assertRaisesRegex(ValueError, 'AI state exceeds'):
             self.run_export(comments={1: [self.comment]})
+
+    def test_ai_gameplay_requires_public_capture_configuration_commit_and_fields(self):
+        item = self.auto['observations'][H][0]
+        item.update(state='ingame', build='a'*40)
+        gameplay = {'configuration':'NTSC USA, default hypotheses, 3-button pad',
+                    'capture':'https://tower-of-power.github.io/games/media/md/' + H + '/fight.png'}
+        item['observed']['gameplay'] = gameplay
+        def run():
+            self.comment['body'] = marker('top-auto-v1', self.auto)
+            return self.run_export(comments={1:[self.comment]})['md']['games'][H]
+        result = run()
+        self.assertEqual(result['state'], 'ingame')
+        self.assertEqual(result['tested_by'], ['ai'])
+        for key in ('configuration', 'capture'):
+            value = gameplay.pop(key)
+            with self.assertRaises(ValueError): run()
+            gameplay[key] = value
+        for key, invalid in [('build','a'*8), ('fields',0), ('state','playable'), ('state','perfect')]:
+            value = item[key]; item[key] = invalid
+            with self.assertRaises(ValueError): run()
+            item[key] = value
+        gameplay['capture'] = '/private/fight.png'
+        with self.assertRaises(ValueError): run()
+        del item['observed']['gameplay']
+        with self.assertRaises(ValueError): run()
+        item['state'] = 'intro'; item['observed']['start_checked'] = True
+        self.assertEqual(run()['state'], 'intro')

@@ -51,6 +51,7 @@
                 "version",
                 "description",
                 "permission",
+                "game_issue",
                 "issue_number",
                 "screenshots",
                 "patch",
@@ -189,6 +190,10 @@
                 "issue_url": {
                   "type": "string",
                   "pattern": "^https://github\\.com/Tower-of-Power/games/issues/[0-9]+$"
+                },
+                "game_issue": {
+                  "type": "integer",
+                  "minimum": 1
                 }
               }
             },

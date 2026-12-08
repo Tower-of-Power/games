@@ -95,6 +95,7 @@ author = "Test author"
 version = "1"
 description = "Synthetic patch"
 permission = "Synthetic test"
+game_issue = 2
 issue_number = 1
 screenshots = []
 [patch]
@@ -104,9 +105,32 @@ sha1 = "''' + hashlib.sha1(payload).hexdigest() + '"\n[base]' + hashes + '[resul
         (folder / 'hack.toml').write_text(text)
         index, _ = a.collect(self.root)
         self.assertIn(H, index['hacks']['md']['games'])
+        (folder / 'hack.toml').write_text(text.replace('game_issue = 2\n', ''))
+        with self.assertRaisesRegex(Exception, 'game_issue'):
+            a.collect(self.root)
+        (folder / 'hack.toml').write_text(text)
         (folder / 'example.ips').write_bytes(b'PATCHchanged')
         with self.assertRaisesRegex(ValueError, 'checksum'):
             a.collect(self.root)
         (folder / 'example.ips').write_bytes(b'version https://git-lfs.github.com/spec/v1')
         with self.assertRaisesRegex(ValueError, 'LFS pointer'):
             a.collect(self.root)
+
+    def test_game_issue_reference(self):
+        identity = dict(schema_version=1, system='md', hashes=[dict(sha1=H,
+            title='Synthetic', regions=['usa'], serial=None, crc32='0'*8, md5='0'*32, size_bytes=12)])
+        game = dict(labels=[dict(name='sys:gen')], body='<!-- top-identity-v1\n' + json.dumps(identity) + '\n-->')
+        hack = dict(labels=[dict(name='sys:gen'), dict(name='kind:hack')])
+        index = {'hacks': {'md': {'system':'md', 'games': {H: [dict(data=dict(issue_number=1, game_issue=2, base=dict(sha1=H)))]}}}}
+        issues = {1: hack, 2: game}
+        a.validate_issues(index, issues.__getitem__)
+        for invalid in [dict(game, labels=hack['labels']), dict(game, pull_request={}),
+                        dict(game, body='no identity')]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                a.validate_issues(index, lambda n: hack if n == 1 else invalid)
+        identity['hashes'][0]['sha1'] = 'b'*40
+        game['body'] = '<!-- top-identity-v1\n' + json.dumps(identity) + '\n-->'
+        with self.assertRaisesRegex(ValueError, 'base.sha1'):
+            a.validate_issues(index, issues.__getitem__)
+        with self.assertRaises(KeyError):
+            a.validate_issues(index, {1: hack}.__getitem__)

@@ -17,6 +17,7 @@ author = "Author"
 version = "1.0"
 description = "What changes"
 permission = "Licence or explicit redistribution permission"
+game_issue = 122
 issue_number = 123
 screenshots = []
 [patch]
@@ -38,3 +39,7 @@ size_bytes = 1048576
 The hashes are placeholders for documentation, never a real listed hack.
 The app will verify base and result hashes and soft-patch in memory; app work is
 not part of this scaffold. No source ROM bytes or private paths belong here.
+
+`game_issue` is the base game compatibility issue, distinct from the hack issue.
+It must exist, carry the matching system label and no `kind:hack` label, and its
+validated `top-identity-v1` body must list `base.sha1`.

@@ -223,6 +223,24 @@
               },
               "start_checked": {
                 "type": "boolean"
+              },
+              "gameplay": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "configuration",
+                  "capture"
+                ],
+                "properties": {
+                  "configuration": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "capture": {
+                    "type": "string",
+                    "pattern": "^https://tower-of-power\\.github\\.io/games/(media|hacks)/[A-Za-z0-9_./-]+\\.png$"
+                  }
+                }
               }
             }
           }

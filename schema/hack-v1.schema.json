@@ -9,6 +9,7 @@
     "version",
     "description",
     "permission",
+    "game_issue",
     "issue_number",
     "screenshots",
     "patch",
@@ -142,6 +143,10 @@
           "minimum": 1
         }
       }
+    },
+    "game_issue": {
+      "type": "integer",
+      "minimum": 1
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema"
