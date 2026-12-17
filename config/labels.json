@@ -55,6 +55,11 @@
     "description": "Games that use the full cartridge-based hardware stack"
   },
   {
+    "name": "sys:neogeo",
+    "color": "1d76db",
+    "description": "sys: neogeo (SNK - Neo Geo, AES and MVS cartridges; app system id snk.neogeo)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"
