@@ -22,7 +22,8 @@
         "mega-ld",
         "gen-msu",
         "gen-mdplus",
-        "full-tower"
+        "full-tower",
+        "neogeo"
       ]
     },
     "games": {

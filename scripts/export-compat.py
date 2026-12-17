@@ -11,7 +11,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEM_LABELS = {'md': 'gen', '32x': '32x', 'mcd': 'mcd', 'sms': 'sms', 'gg': 'gg',
                  'sg1000': 'sg1000', '32x-cd': '32x-cd', 'mega-ld': 'mega-ld',
-                 'gen-msu': 'gen-msu', 'gen-mdplus': 'gen-mdplus', 'full-tower': 'full-tower'}
+                 'gen-msu': 'gen-msu', 'gen-mdplus': 'gen-mdplus', 'full-tower': 'full-tower',
+                 'neogeo': 'neogeo'}
 SYSTEMS = tuple(SYSTEM_LABELS)
 STATES = {'perfect', 'playable', 'ingame', 'intro', 'loads', 'nothing', 'untested'}
 CLASSES = {'ok', 'hypotheses', 'device_stop', 'stuck', 'no_picture', 'black',
