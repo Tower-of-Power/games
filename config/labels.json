@@ -60,6 +60,16 @@
     "description": "sys: neogeo (SNK - Neo Geo, AES and MVS cartridges; app system id snk.neogeo)"
   },
   {
+    "name": "sys:ngp",
+    "color": "1d76db",
+    "description": "sys: ngp (SNK - Neo Geo Pocket; app system id snk.ngp)"
+  },
+  {
+    "name": "sys:ngpc",
+    "color": "1d76db",
+    "description": "sys: ngpc (SNK - Neo Geo Pocket Color; app system id snk.ngpc)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"
