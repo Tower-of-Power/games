@@ -25,7 +25,9 @@
         "gen-msu",
         "gen-mdplus",
         "full-tower",
-        "neogeo"
+        "neogeo",
+        "ngp",
+        "ngpc"
       ]
     },
     "hashes": {

@@ -34,7 +34,7 @@ class AssetsTests(unittest.TestCase):
     def test_all_systems_empty_and_stable(self):
         first, files = a.collect(self.root)
         self.assertEqual(len(first), 3)
-        self.assertEqual(len(first['media']), 12)
+        self.assertEqual(len(first['media']), 14)
         self.assertFalse(files)
         self.assertEqual(first, a.collect(self.root)[0])
 
