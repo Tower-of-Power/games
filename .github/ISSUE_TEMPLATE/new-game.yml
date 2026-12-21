@@ -15,7 +15,7 @@ body:
     id: system
     attributes:
       label: Hardware system (use approved sys label)
-      description: For NES / Famicom use `[NES]` and `sys:nes`. For Famicom Disk System use `[FDS]` and `sys:fds`. For the PC Engine family use `[PCE]` and `sys:pce`, `[SGX]` and `sys:sgx` (SuperGrafx), `[PCE-CD]` and `sys:pcecd`, or `[LD-ROM2]` and `sys:ldrom2`.
+      description: For NES / Famicom use `[NES]` and `sys:nes`. For Famicom Disk System use `[FDS]` and `sys:fds`. For the PC Engine family use `[PCE]` and `sys:pce`, `[SGX]` and `sys:sgx` (SuperGrafx), `[PCE-CD]` and `sys:pcecd`, or `[LD-ROM2]` and `sys:ldrom2`. For PC-FX use `[PC-FX]` and `sys:pcfx`.
     validations:
       required: true
   - type: textarea

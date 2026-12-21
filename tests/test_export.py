@@ -104,7 +104,7 @@ class ExportTests(unittest.TestCase):
             self.issue['body'] = marker('top-identity-v1', self.identity)
             self.issue['labels'][0] = {'name': 'sys:' + system}
             self.assertIn(H, self.run_export()[system]['games'])
-        for system in ('pcecd', 'ldrom2'):
+        for system in ('pcecd', 'ldrom2', 'pcfx'):
             self.identity['system'] = system
             self.issue['body'] = marker('top-identity-v1', self.identity)
             with self.assertRaisesRegex(ValueError, 'disc identity'):
