@@ -70,6 +70,11 @@
     "description": "sys: ngpc (SNK - Neo Geo Pocket Color; app system id snk.ngpc)"
   },
   {
+    "name": "sys:snes",
+    "color": "1d76db",
+    "description": "sys: snes (Nintendo - Super Nintendo / Super Famicom; app system id nintendo.snes)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"

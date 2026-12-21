@@ -43,3 +43,25 @@ not part of this scaffold. No source ROM bytes or private paths belong here.
 `game_issue` is the base game compatibility issue, distinct from the hack issue.
 It must exist, carry the matching system label and no `kind:hack` label, and its
 validated `top-identity-v1` body must list `base.sha1`.
+
+## SNES patch declarations
+
+Every SNES hack, translation, or recolor declares both fields at the top
+level of its metadata:
+
+- `base_hash` is the lowercase SHA-1 (40 digits) or SHA-256 (64 digits) of
+  the exact input bytes the patch expects.
+- `input_representation` is `"unheadered"` for linear ROM bytes without a
+  copier header, or `"headered"` for a 512-byte copier header followed by
+  the linear ROM bytes. Hash the header too when declaring `"headered"`.
+
+Use `base.sha1` for the canonical game key in either case. For an
+unheadered SHA-1 declaration it equals `base_hash`. IPS offsets are used
+as authored, with no automatic 512-byte adjustment.
+
+The [translation, Enhanced Colors, and Speed Hack entries](examples/snes.toml)
+use placeholder hashes. They identify no real ROMs or patches and provide no
+compatibility evidence. The export only reads the hosted directory layout.
+
+For SNES issue submissions, give patch format, digest, and public source as
+metadata. Keep patch files, ROMs and patched ROMs out of the report.

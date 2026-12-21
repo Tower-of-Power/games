@@ -1,0 +1,25 @@
+name: SNES cheats
+description: Propose Game Genie or Pro Action Replay codes for an exact SNES ROM
+title: "[SNES] Cheats for Game (Region)"
+labels: ["sys:snes"]
+body:
+  - type: textarea
+    id: identity
+    attributes:
+      label: Game, region, revision, canonical ROM SHA-1 and game issue
+    validations:
+      required: true
+  - type: textarea
+    id: codes
+    attributes:
+      label: Code type, codes and effect
+      description: List one code per line. Use XXXX-XXXX for Game Genie or BBAAAADD for Pro Action Replay (24-bit address and one byte).
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Public source, permission and evidence for this exact ROM hash
+      description: Include the emulator build or hardware used and how the effect was checked. Share metadata and cheat strings only.
+    validations:
+      required: true

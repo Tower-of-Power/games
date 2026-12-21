@@ -1,0 +1,44 @@
+name: SNES hack or translation
+description: Report patch metadata for an SNES translation, recolor or hack
+title: "[SNES] Hack name (Region)"
+labels: ["sys:snes", "kind:hack"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use a separate issue for the modification. Report hashes and metadata only. Keep ROM, patched ROM, and patch files out of the issue."
+  - type: textarea
+    id: identity
+    attributes:
+      label: Base game issue, region, revision and canonical base ROM SHA-1
+    validations:
+      required: true
+  - type: input
+    id: base-hash
+    attributes:
+      label: base_hash
+      description: Enter the SHA-1 or SHA-256 of the exact patch input bytes, including any required copier header.
+    validations:
+      required: true
+  - type: dropdown
+    id: input-representation
+    attributes:
+      label: input_representation
+      description: Choose the required input. Headered includes a 512-byte copier header.
+      options:
+        - unheadered
+        - headered
+    validations:
+      required: true
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Hack title, author, revision, description and public source
+    validations:
+      required: true
+  - type: textarea
+    id: digests
+    attributes:
+      label: Patch format, patch SHA-1 or SHA-256 and result hashes
+      description: Give the result size and checksums if known. State pending for unverified values.
+    validations:
+      required: true

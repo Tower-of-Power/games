@@ -27,3 +27,15 @@ evidence = "Public validation report"
 The example is schematic and must never be published as a validated cheat.
 RAM code byte/address semantics are system-specific; consumer support is a later
 app phase. Disable cheats by default and record enabled codes in session state.
+
+## SNES code formats
+
+- **Game Genie** (`type = "game-genie"`) uses `XXXX-XXXX`. Its eight
+  characters use a substitution alphabet (`DF4709156BC8A23E`) and encode
+  a replacement byte and a permuted 24-bit address.
+- **Pro Action Replay** (`type = "par"`) uses `BBAAAADD`. The first six
+  hexadecimal digits give the 24-bit CPU address (`BB` is the bank and `AAAA`
+  is the address within it). The last two give the replacement byte (`DD`).
+
+Record each code as a separate string in `codes` and provide evidence for
+the exact SNES ROM SHA-1.

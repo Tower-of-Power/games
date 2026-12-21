@@ -7,7 +7,7 @@ differently. Tooling and original documentation are MIT licensed; media, cheats
 and patches retain the licences/permissions recorded in their metadata.
 
 Issue title: `[SYS] Game (Region)`. SYS is GEN, SMS, GG, SG-1000, MCD, 32X,
-32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS, FULL-TOWER, NGP or NGPC. World omits
+32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS, FULL-TOWER, NGP, NGPC or SNES. World omits
 the suffix:
 `[GEN] 3 Block Match`; multiple regions retain their list: `(USA, Europe)`.
 Remove revision/version, language and other parenthesized flags from the title;
@@ -24,7 +24,7 @@ Hacks, recolors and translations always have their own issue, labelled `kind:hac
 Every index has `schema_version`, `system`, and `games` keyed by full SHA-1;
 asset indices map each hash to an array of `{data, url}` source records. See
 [schema/](schema/) for contracts for parsed TOML, media metadata and JSON exports.
-All fourteen systems publish all four endpoints, including empty indices.
+All fifteen systems publish all four endpoints, including empty indices.
 
 **Never attach ROMs or BIOS.** Do not upload disc images, dumps, extracted assets,
 raw logs, private paths or links to private reports. Curated box art, native
@@ -80,6 +80,11 @@ Never reuse the original game's thread. Within the same unmodified family, list
 the good dump hashes and explicitly note a known bad dump as bad; do not silently
 treat it as an equivalent good edition. Group unmodified revisions by system, game and region; preserve their full dump names.
 
+For Super Nintendo / Super Famicom, use the SNES forms for compatibility
+reports, cheats, and hacks/translations. Put MSU-1 pack details in the SNES
+compatibility report. See the [cheat formats](cheats/README.md#snes-code-formats)
+and [SNES patch declarations](hacks/README.md#snes-patch-declarations).
+
 ## Labels
 
 The complete approved taxonomy, with group-consistent colors, lives in
@@ -101,7 +106,7 @@ Stable endpoint: `https://tower-of-power.github.io/games/compat/<system>.json`.
 Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase,
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
-suffix. All fourteen hardware profiles have an endpoint. Disc identity is not yet
+suffix. All fifteen hardware profiles have an endpoint. Disc identity is not yet
 defined, so `mcd`, `32x-cd` and `mega-ld` remain empty. `neogeo` (SNK - Neo Geo,
 AES and MVS cartridges; the emulator's library id is `snk.neogeo`) is empty too:
 a Neo Geo set is several ROM regions, and its identity is not yet defined.
@@ -109,6 +114,9 @@ a Neo Geo set is several ROM regions, and its identity is not yet defined.
 Pocket Color; library id `snk.ngpc`) are empty until a report exists. Hash the
 raw cartridge bytes. Issue titles use `[NGP]` and `[NGPC]`; labels are
 `sys:ngp` and `sys:ngpc`.
+`snes` is the Super Nintendo / Super Famicom API key (library id
+`nintendo.snes`). Use `[SNES]` in issue titles and the `sys:snes` label.
+The compatibility endpoint starts empty.
 
 Hash canonical cartridge bytes without an archive or copier header; normalize
 interleaved formats first. The initial MD journals hash extracted `.md` bytes,
