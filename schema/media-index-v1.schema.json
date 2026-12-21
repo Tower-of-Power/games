@@ -31,7 +31,8 @@
         "pce",
         "sgx",
         "pcecd",
-        "ldrom2"
+        "ldrom2",
+        "pcfx"
       ]
     },
     "games": {

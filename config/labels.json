@@ -110,6 +110,11 @@
     "description": "sys: ldrom2 (NEC - LD-ROM2; app system id nec.ldrom2)"
   },
   {
+    "name": "sys:pcfx",
+    "color": "1d76db",
+    "description": "sys: pcfx (NEC - PC-FX; app system id nec.pcfx)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"
