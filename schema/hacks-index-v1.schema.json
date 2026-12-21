@@ -26,6 +26,7 @@
         "neogeo",
         "ngp",
         "ngpc",
+        "snes",
         "tdo"
       ]
     },
@@ -47,6 +48,10 @@
             "data": {
               "type": "object",
               "additionalProperties": false,
+              "dependentRequired": {
+                "base_hash": ["input_representation"],
+                "input_representation": ["base_hash"]
+              },
               "required": [
                 "schema_version",
                 "id",
@@ -108,6 +113,13 @@
                     "type": "string",
                     "pattern": "^https://tower-of-power\\.github\\.io/games/"
                   }
+                },
+                "base_hash": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+                },
+                "input_representation": {
+                  "enum": ["unheadered", "headered"]
                 },
                 "patch": {
                   "type": "object",

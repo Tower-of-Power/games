@@ -14,7 +14,7 @@ H = 'a' * 40
 
 class AssetsTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix='games-assets-', dir='/tmp')
+        self.temp = tempfile.TemporaryDirectory(prefix='games-assets-')
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         shutil.copytree(a.ROOT / 'schema', self.root / 'schema')
@@ -34,7 +34,10 @@ class AssetsTests(unittest.TestCase):
     def test_all_systems_empty_and_stable(self):
         first, files = a.collect(self.root)
         self.assertEqual(len(first), 3)
-        self.assertEqual(len(first['media']), 15)
+        self.assertEqual(len(first['media']), 16)
+        for systems in first.values():
+            self.assertEqual(systems['snes'], dict(schema_version=1, system='snes', games={}))
+            self.assertEqual(systems['tdo'], dict(schema_version=1, system='tdo', games={}))
         self.assertFalse(files)
         self.assertEqual(first, a.collect(self.root)[0])
 
@@ -81,9 +84,9 @@ evidence = "Public validation"
         with self.assertRaisesRegex(ValueError, 'validation hash'):
             a.collect(self.root)
 
-    def test_patch_header_and_checksum(self):
+    def patch_fixture(self, system):
         import hashlib
-        folder = self.root / 'hacks/md' / H / 'example'
+        folder = self.root / 'hacks' / system / H / 'example'
         folder.mkdir(parents=True)
         payload = b'PATCH' + b'EOF'
         (folder / 'example.ips').write_bytes(payload)
@@ -103,6 +106,10 @@ file = "example.ips"
 format = "ips"
 sha1 = "''' + hashlib.sha1(payload).hexdigest() + '"\n[base]' + hashes + '[result]' + hashes
         (folder / 'hack.toml').write_text(text)
+        return folder, text
+
+    def test_patch_header_and_checksum(self):
+        folder, text = self.patch_fixture('md')
         index, _ = a.collect(self.root)
         self.assertIn(H, index['hacks']['md']['games'])
         (folder / 'hack.toml').write_text(text.replace('game_issue = 2\n', ''))
@@ -114,6 +121,31 @@ sha1 = "''' + hashlib.sha1(payload).hexdigest() + '"\n[base]' + hashes + '[resul
             a.collect(self.root)
         (folder / 'example.ips').write_bytes(b'version https://git-lfs.github.com/spec/v1')
         with self.assertRaisesRegex(ValueError, 'LFS pointer'):
+            a.collect(self.root)
+
+    def test_snes_patch_input_declaration(self):
+        folder, text = self.patch_fixture('snes')
+        metadata = folder / 'hack.toml'
+        with self.assertRaisesRegex(ValueError, 'SNES hacks require'):
+            a.collect(self.root)
+
+        for representation, base_hash in [('unheadered', H), ('headered', 'b' * 64)]:
+            with self.subTest(representation=representation):
+                declaration = f'base_hash = "{base_hash}"\ninput_representation = "{representation}"\n'
+                metadata.write_text(declaration + text)
+                index, _ = a.collect(self.root)
+                data = index['hacks']['snes']['games'][H][0]['data']
+                self.assertEqual(data['base_hash'], base_hash)
+                self.assertEqual(data['input_representation'], representation)
+
+        metadata.write_text('base_hash = "' + H + '"\n' + text)
+        with self.assertRaisesRegex(a.jsonschema.ValidationError, 'input_representation'):
+            a.collect(self.root)
+        metadata.write_text('base_hash = "short"\ninput_representation = "linear"\n' + text)
+        with self.assertRaises(a.jsonschema.ValidationError):
+            a.collect(self.root)
+        metadata.write_text('base_hash = "' + 'b' * 40 + '"\ninput_representation = "unheadered"\n' + text)
+        with self.assertRaisesRegex(ValueError, 'differs from base.sha1'):
             a.collect(self.root)
 
     def test_game_issue_reference(self):

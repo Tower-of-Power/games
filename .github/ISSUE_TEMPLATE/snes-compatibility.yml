@@ -1,0 +1,45 @@
+name: SNES compatibility report
+description: Report a result for a Super Nintendo or Super Famicom game
+title: "[SNES] Game (Region)"
+labels: ["sys:snes"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search by canonical SHA-1 first and comment on the existing game issue when possible. Use one issue per game and region, omit (World) and revision flags, and list revisions in the body. Use the SNES hack or translation form for modifications."
+  - type: textarea
+    id: identity
+    attributes:
+      label: Game and dump identity
+      description: Include the catalogue title, region, revision, CRC32, MD5, SHA-1 and byte size of the canonical unheadered ROM. Write pending with a TODO for any missing checksum or size.
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: TopEmu version, full commit, OS and configuration
+      description: Include the board profile, region, IPL choice and any enabled cheats or patches. State untested if you are adding a game without a result.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps, progress reached, expected and observed behavior
+      description: Describe the input steps and what you observed in video, audio or saves. Name the evidence for the furthest state you report.
+  - type: textarea
+    id: msu1-pack
+    attributes:
+      label: MSU-1 pack metadata
+      description: Record the canonical base ROM hash, plus any required patch identity. Mark the data file absent if the pack is audio-only. Loop points are zero-based PCM sample frames.
+      placeholder: |
+        Manifest or pack name and revision:
+        Canonical base ROM SHA-1 or SHA-256:
+        Data file size in bytes and SHA-256:
+        Audio track count:
+        Track numbers and loop frames (include any affected track):
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Reporting rules
+      options:
+        - label: I will share metadata only and keep ROMs, IPLs, firmware, dumps, patches, data files, and audio files out of the report.
+          required: true

@@ -1,0 +1,21 @@
+# Synthetic metadata for documentation. These hashes identify no real media.
+[translation]
+base_hash = "0000000000000000000000000000000000000000"
+input_representation = "unheadered"
+[translation.patch]
+format = "bps"
+sha1 = "1111111111111111111111111111111111111111"
+
+[enhanced-colors]
+base_hash = "2222222222222222222222222222222222222222222222222222222222222222"
+input_representation = "headered"
+[enhanced-colors.patch]
+format = "ips"
+sha1 = "3333333333333333333333333333333333333333"
+
+[speed-hack]
+base_hash = "4444444444444444444444444444444444444444"
+input_representation = "unheadered"
+[speed-hack.patch]
+format = "ips"
+sha1 = "5555555555555555555555555555555555555555"

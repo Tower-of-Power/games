@@ -65,6 +65,11 @@ def collect(root=ROOT):
                 require(all(c['validated_sha1'] == digest for c in data['cheats']), 'cheat validation hash mismatch')
             else:
                 require(data['base']['sha1'] == digest and data['id'] == parts[3], 'hack path mismatch')
+                if system == 'snes':
+                    require('base_hash' in data and 'input_representation' in data,
+                            'SNES hacks require base_hash and input_representation')
+                    if data['input_representation'] == 'unheadered' and len(data['base_hash']) == 40:
+                        require(data['base_hash'] == digest, 'unheadered base_hash differs from base.sha1')
                 patch = data['patch']
                 require(Path(patch['file']).suffix == '.' + patch['format'], 'patch format mismatch')
                 patch_path = asset(folder, patch['file'], 10 * 1024 * 1024)
