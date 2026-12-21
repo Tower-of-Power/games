@@ -75,6 +75,11 @@
     "description": "sys: snes (Nintendo - Super Nintendo / Super Famicom; app system id nintendo.snes)"
   },
   {
+    "name": "sys:tdo",
+    "color": "1d76db",
+    "description": "sys: tdo (3DO Interactive Multiplayer; app system id 3do.tdo)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"

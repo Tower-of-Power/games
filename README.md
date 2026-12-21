@@ -7,7 +7,7 @@ differently. Tooling and original documentation are MIT licensed; media, cheats
 and patches retain the licences/permissions recorded in their metadata.
 
 Issue title: `[SYS] Game (Region)`. SYS is GEN, SMS, GG, SG-1000, MCD, 32X,
-32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS, FULL-TOWER, NGP, NGPC or SNES. World omits
+32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS, FULL-TOWER, NGP, NGPC, SNES or 3DO. World omits
 the suffix:
 `[GEN] 3 Block Match`; multiple regions retain their list: `(USA, Europe)`.
 Remove revision/version, language and other parenthesized flags from the title;
@@ -116,7 +116,11 @@ raw cartridge bytes. Issue titles use `[NGP]` and `[NGPC]`; labels are
 `sys:ngp` and `sys:ngpc`.
 `snes` is the Super Nintendo / Super Famicom API key (library id
 `nintendo.snes`). Use `[SNES]` in issue titles and the `sys:snes` label.
-The compatibility endpoint starts empty.
+The compatibility endpoint starts empty. `tdo` (3DO Interactive Multiplayer;
+library id `3do.tdo`) uses the raw Redump data-track SHA-1 as disc identity,
+supports `ram` cheats validated against that SHA-1, and defers disc-image
+patching until a disc patch format is added to the schema. Issue titles use
+`[3DO]` and label `sys:tdo`.
 
 Hash canonical cartridge bytes without an archive or copier header; normalize
 interleaved formats first. The initial MD journals hash extracted `.md` bytes,

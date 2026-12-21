@@ -34,9 +34,10 @@ class AssetsTests(unittest.TestCase):
     def test_all_systems_empty_and_stable(self):
         first, files = a.collect(self.root)
         self.assertEqual(len(first), 3)
-        self.assertEqual(len(first['media']), 15)
+        self.assertEqual(len(first['media']), 16)
         for systems in first.values():
             self.assertEqual(systems['snes'], dict(schema_version=1, system='snes', games={}))
+            self.assertEqual(systems['tdo'], dict(schema_version=1, system='tdo', games={}))
         self.assertFalse(files)
         self.assertEqual(first, a.collect(self.root)[0])
 
