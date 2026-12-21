@@ -3,7 +3,7 @@ description: Propose curated media or ROM-validated cheat metadata
 body:
   - type: markdown
     attributes:
-      value: "Use media/ or cheats/ layouts and their schemas. Media: hosted front cover, optional back/cart, native title screen and up to five screenshots. Cheats: Game Genie / PAR / RAM codes validated against the exact ROM hash. Never upload ROMs, BIOS or dumps."
+      value: "Use media/ or cheats/ layouts and their schemas. Media: hosted front cover, optional back/cart, native title screen and up to five screenshots. Cheats: Game Genie / PAR / RAM codes validated against the exact ROM hash. For 3DO (`sys:tdo`), use the raw Redump data-track SHA-1 and `ram` cheats with a matching `validated_sha1`. Never upload ROMs, BIOS or dumps."
   - type: textarea
     id: identity
     attributes:

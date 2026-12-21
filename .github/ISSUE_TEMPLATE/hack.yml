@@ -5,7 +5,7 @@ labels: ["kind:hack"]
 body:
   - type: markdown
     attributes:
-      value: "Every hack has its own issue. Use [SYS] Game (Region), omit World and flags. Submit only the patch and metadata through the hacks/ layout; never upload a ROM or patched ROM. The owner handles permissions; author objections remove the listing."
+      value: "Every hack has its own issue. Use [SYS] Game (Region), omit World and flags. Submit only the patch and metadata through the hacks/ layout; never upload a ROM or patched ROM. 3DO disc-image patches are deferred until a disc patch format is added alongside IPS/BPS/UPS. The owner handles permissions; author objections remove the listing."
   - type: textarea
     id: identity
     attributes:
