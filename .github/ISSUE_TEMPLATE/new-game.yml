@@ -15,6 +15,7 @@ body:
     id: system
     attributes:
       label: Hardware system (use approved sys label)
+      description: For NES / Famicom use `[NES]` and `sys:nes`. For Famicom Disk System use `[FDS]` and `sys:fds`.
     validations:
       required: true
   - type: textarea

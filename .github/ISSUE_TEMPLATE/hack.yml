@@ -10,6 +10,7 @@ body:
     id: identity
     attributes:
       label: System, base title, base CRC32 / MD5 / SHA-1 / byte size, result hashes / size
+      description: For NES / Famicom use `[NES]` and `sys:nes`. For Famicom Disk System use `[FDS]` and `sys:fds`.
     validations:
       required: true
   - type: textarea

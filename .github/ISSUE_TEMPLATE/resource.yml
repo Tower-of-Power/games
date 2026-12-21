@@ -8,6 +8,7 @@ body:
     id: identity
     attributes:
       label: System, game, canonical ROM SHA-1 and existing issue
+      description: For NES / Famicom use `sys:nes`. For Famicom Disk System use `sys:fds`.
     validations:
       required: true
   - type: textarea
