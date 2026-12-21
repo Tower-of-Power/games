@@ -90,6 +90,26 @@
     "description": "sys: tdo (3DO Interactive Multiplayer; app system id 3do.tdo)"
   },
   {
+    "name": "sys:pce",
+    "color": "1d76db",
+    "description": "sys: pce (NEC - PC Engine / TurboGrafx-16; app system id nec.pce)"
+  },
+  {
+    "name": "sys:sgx",
+    "color": "1d76db",
+    "description": "sys: sgx (NEC - PC Engine SuperGrafx; app system id nec.sgx)"
+  },
+  {
+    "name": "sys:pcecd",
+    "color": "1d76db",
+    "description": "sys: pcecd (NEC - PC Engine CD / TurboGrafx-CD; app system id nec.pcecd)"
+  },
+  {
+    "name": "sys:ldrom2",
+    "color": "1d76db",
+    "description": "sys: ldrom2 (NEC - LD-ROM2; app system id nec.ldrom2)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"

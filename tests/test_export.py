@@ -98,6 +98,18 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'disc identity'):
             self.run_export()
 
+    def test_pc_engine_systems_publish_and_reject_disc_identity(self):
+        for system in ('pce', 'sgx'):
+            self.identity['system'] = system
+            self.issue['body'] = marker('top-identity-v1', self.identity)
+            self.issue['labels'][0] = {'name': 'sys:' + system}
+            self.assertIn(H, self.run_export()[system]['games'])
+        for system in ('pcecd', 'ldrom2'):
+            self.identity['system'] = system
+            self.issue['body'] = marker('top-identity-v1', self.identity)
+            with self.assertRaisesRegex(ValueError, 'disc identity'):
+                self.run_export()
+
     def test_ai_cannot_claim_intro_without_screen_or_start_check(self):
         self.auto['observations'][H][0]['state'] = 'intro'
         self.comment['body'] = marker('top-auto-v1', self.auto)

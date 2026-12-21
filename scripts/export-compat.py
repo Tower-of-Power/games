@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SYSTEM_LABELS = {'md': 'gen', '32x': '32x', 'mcd': 'mcd', 'sms': 'sms', 'gg': 'gg',
                  'sg1000': 'sg1000', '32x-cd': '32x-cd', 'mega-ld': 'mega-ld',
                  'gen-msu': 'gen-msu', 'gen-mdplus': 'gen-mdplus', 'full-tower': 'full-tower',
-                 'neogeo': 'neogeo', 'ngp': 'ngp', 'ngpc': 'ngpc', 'snes': 'snes', 'tdo': 'tdo'}
+                 'neogeo': 'neogeo', 'ngp': 'ngp', 'ngpc': 'ngpc', 'snes': 'snes', 'tdo': 'tdo',
+                 'pce': 'pce', 'sgx': 'sgx', 'pcecd': 'pcecd', 'ldrom2': 'ldrom2'}
 SYSTEMS = tuple(SYSTEM_LABELS)
 STATES = {'perfect', 'playable', 'ingame', 'intro', 'loads', 'nothing', 'untested'}
 CLASSES = {'ok', 'hypotheses', 'device_stop', 'stuck', 'no_picture', 'black',
@@ -63,7 +64,7 @@ def validate_identity(record):
     require(record.get('schema_version') == 1, 'unsupported identity schema')
     require(record.get('system') in SYSTEMS, 'unknown system')
     require(isinstance(record.get('hashes'), list) and record['hashes'], 'missing hashes')
-    require(record['system'] not in {'mcd', '32x-cd', 'mega-ld'}, 'disc identity is not defined')
+    require(record['system'] not in {'mcd', '32x-cd', 'mega-ld', 'pcecd', 'ldrom2'}, 'disc identity is not defined')
     if 'duplicate_of' in record:
         require(type(record['duplicate_of']) is int and record['duplicate_of'] > 0, 'invalid duplicate target')
     hashes = set()

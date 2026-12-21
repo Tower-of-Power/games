@@ -29,7 +29,11 @@
         "ngp",
         "ngpc",
         "snes",
-        "tdo"
+        "tdo",
+        "pce",
+        "sgx",
+        "pcecd",
+        "ldrom2"
       ]
     },
     "games": {
