@@ -65,7 +65,7 @@ def validate_identity(record):
     require(record.get('schema_version') == 1, 'unsupported identity schema')
     require(record.get('system') in SYSTEMS, 'unknown system')
     require(isinstance(record.get('hashes'), list) and record['hashes'], 'missing hashes')
-    require(record['system'] not in {'mcd', '32x-cd', 'mega-ld', 'pcecd', 'ldrom2', 'pcfx'}, 'disc identity is not defined')
+    require(record['system'] not in {'mcd', '32x-cd', 'mega-ld', 'ldrom2', 'pcfx'}, 'disc identity is not defined')
     if 'duplicate_of' in record:
         require(type(record['duplicate_of']) is int and record['duplicate_of'] > 0, 'invalid duplicate target')
     hashes = set()
