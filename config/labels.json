@@ -120,6 +120,16 @@
     "description": "sys: gba (Nintendo - Game Boy Advance; app system id nintendo.gba)"
   },
   {
+    "name": "sys:jag",
+    "color": "1d76db",
+    "description": "Atari Jaguar cartridge"
+  },
+  {
+    "name": "sys:jagcd",
+    "color": "1d76db",
+    "description": "Atari Jaguar CD"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"

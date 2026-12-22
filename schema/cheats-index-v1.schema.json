@@ -33,7 +33,9 @@
         "pcecd",
         "ldrom2",
         "pcfx",
-        "gba"
+        "gba",
+        "jag",
+        "jagcd"
       ]
     },
     "games": {

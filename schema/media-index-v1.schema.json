@@ -33,7 +33,9 @@
         "pcecd",
         "ldrom2",
         "pcfx",
-        "gba"
+        "gba",
+        "jag",
+        "jagcd"
       ]
     },
     "games": {
@@ -58,9 +60,7 @@
                 "schema_version",
                 "source",
                 "permission",
-                "front",
-                "title",
-                "screenshots"
+                "front"
               ],
               "properties": {
                 "schema_version": {
@@ -77,8 +77,16 @@
                   "maxLength": 4096
                 },
                 "front": {
-                  "type": "string",
-                  "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^https://(?:raw\\.githubusercontent\\.com/libretro-thumbnails/Atari_-_Jaguar/[a-f0-9]{40}/Named_Boxarts/[A-Za-z0-9%_.-]+|atari-computermuseum\\.de/games/jagboxart/j[0-9]+)\\.png$"
+                    }
+                  ]
                 },
                 "title": {
                   "type": "string",
@@ -101,6 +109,19 @@
                   "type": "string",
                   "pattern": "^https://tower-of-power\\.github\\.io/games/"
                 }
+              },
+              "if": {
+                "properties": {
+                  "front": {
+                    "pattern": "^https://tower-of-power\\.github\\.io/games/"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "title",
+                  "screenshots"
+                ]
               }
             },
             "url": {

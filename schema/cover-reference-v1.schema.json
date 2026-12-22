@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "permission",
+    "front"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "permission": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "front": {
+      "type": "string",
+      "pattern": "^https://(?:raw\\.githubusercontent\\.com/libretro-thumbnails/Atari_-_Jaguar/[a-f0-9]{40}/Named_Boxarts/[A-Za-z0-9%_.-]+|atari-computermuseum\\.de/games/jagboxart/j[0-9]+)\\.png$"
+    }
+  }
+}

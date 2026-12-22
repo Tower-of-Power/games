@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "keypad_overlays": {
+    "labels": [
+      "Doom"
+    ],
+    "source": "https://consolemods.org/wiki/Jaguar:Controller_Overlays"
+  }
+}

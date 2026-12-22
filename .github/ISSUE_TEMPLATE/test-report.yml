@@ -3,7 +3,7 @@ description: Intake report; prefer commenting on the canonical game issue
 body:
   - type: markdown
     attributes:
-      value: "Search SHA-1 first. Modifications (hacks, recolors, translations) always need their own issue with kind:hack or homebrew/aftermarket; never reuse the original thread. List good hashes and identify bad dumps. For 3DO (`[3DO]`, `sys:tdo`), use the raw Redump data-track SHA-1. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
+      value: "Search SHA-1 first. Modifications (hacks, recolors, translations) always need their own issue with kind:hack or homebrew/aftermarket; never reuse the original thread. List good hashes and identify bad dumps. For 3DO (`[3DO]`, `sys:tdo`), use the raw Redump data-track SHA-1. For Jaguar CD, use the SHA-1 of the Redump track set as described in the README. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
   - type: textarea
     id: canonical
     attributes:
@@ -20,7 +20,7 @@ body:
     id: system
     attributes:
       label: Hardware system
-      description: For NES / Famicom use `sys:nes`. For Famicom Disk System use `sys:fds`. For the PC Engine family use `sys:pce`, `sys:sgx` (SuperGrafx), `sys:pcecd` or `sys:ldrom2`. For PC-FX use `sys:pcfx`. For Game Boy Advance use `sys:gba`.
+      description: For NES / Famicom use `sys:nes`. For Famicom Disk System use `sys:fds`. For the PC Engine family use `sys:pce`, `sys:sgx` (SuperGrafx), `sys:pcecd` or `sys:ldrom2`. For PC-FX use `sys:pcfx`. For Game Boy Advance use `sys:gba`. For Jaguar use `sys:jag`; for Jaguar CD use `sys:jagcd`.
     validations:
       required: true
   - type: textarea

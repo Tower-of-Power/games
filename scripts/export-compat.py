@@ -14,7 +14,7 @@ SYSTEM_LABELS = {'md': 'gen', '32x': '32x', 'mcd': 'mcd', 'sms': 'sms', 'gg': 'g
                  'gen-msu': 'gen-msu', 'gen-mdplus': 'gen-mdplus', 'full-tower': 'full-tower',
                  'neogeo': 'neogeo', 'ngp': 'ngp', 'ngpc': 'ngpc', 'snes': 'snes', 'tdo': 'tdo',
                  'pce': 'pce', 'sgx': 'sgx', 'pcecd': 'pcecd', 'ldrom2': 'ldrom2',
-                 'pcfx': 'pcfx', 'gba': 'gba'}
+                 'pcfx': 'pcfx', 'gba': 'gba', 'jag': 'jag', 'jagcd': 'jagcd'}
 SYSTEMS = tuple(SYSTEM_LABELS)
 STATES = {'perfect', 'playable', 'ingame', 'intro', 'loads', 'nothing', 'untested'}
 CLASSES = {'ok', 'hypotheses', 'device_stop', 'stuck', 'no_picture', 'black',
