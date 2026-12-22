@@ -115,6 +115,11 @@
     "description": "sys: pcfx (NEC - PC-FX; app system id nec.pcfx)"
   },
   {
+    "name": "sys:gba",
+    "color": "1d76db",
+    "description": "sys: gba (Nintendo - Game Boy Advance; app system id nintendo.gba)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"
@@ -348,10 +353,5 @@
     "name": "auto:needs-board",
     "color": "d4c5f9",
     "description": "auto: needs-board (last sweep raw result; not a playability state)"
-  },
-  {
-    "name": "sys:gba",
-    "color": "1d76db",
-    "description": "sys: gba (Nintendo - Game Boy Advance; app system id nintendo.gba)"
   }
 ]
