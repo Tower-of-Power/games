@@ -99,7 +99,7 @@ class ExportTests(unittest.TestCase):
             self.run_export()
 
     def test_pc_engine_systems_publish_and_reject_disc_identity(self):
-        for system in ('pce', 'sgx', 'pcecd'):
+        for system in ('pce', 'sgx', 'pcecd', 'gba'):
             self.identity['system'] = system
             self.issue['body'] = marker('top-identity-v1', self.identity)
             self.issue['labels'][0] = {'name': 'sys:' + system}
