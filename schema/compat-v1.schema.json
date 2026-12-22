@@ -34,7 +34,8 @@
         "sgx",
         "pcecd",
         "ldrom2",
-        "pcfx"
+        "pcfx",
+        "gba"
       ]
     },
     "games": {
