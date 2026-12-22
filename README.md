@@ -107,7 +107,7 @@ Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
 suffix. All twenty-one hardware profiles have an endpoint. Disc identity is not yet
-defined, so `mcd`, `32x-cd`, `mega-ld`, `pcecd`, `ldrom2` and `pcfx` remain empty. `neogeo` (SNK - Neo Geo,
+defined for `mcd`, `32x-cd`, `mega-ld`, `ldrom2` and `pcfx`, so they remain empty. `neogeo` (SNK - Neo Geo,
 AES and MVS cartridges; the emulator's library id is `snk.neogeo`) is empty too:
 a Neo Geo set is several ROM regions, and its identity is not yet defined.
 `ngp` (SNK - Neo Geo Pocket; library id `snk.ngp`) and `ngpc` (SNK - Neo Geo
@@ -128,8 +128,18 @@ TurboGrafx-CD; `nec.pcecd`) and `ldrom2` (LD-ROM²; `nec.ldrom2`). Issue titles
 use `[PCE]`, `[SGX]`, `[PCE-CD]` and `[LD-ROM2]`; labels are `sys:pce`,
 `sys:sgx`, `sys:pcecd` and `sys:ldrom2`. All four start empty. For `pce` and
 `sgx`, hash the HuCard image without its 512-byte copier header and with
-TurboGrafx-16 bit-swapped dumps restored to PC Engine bit order. Disc identity
-for `pcecd` and `ldrom2` is not yet defined. `pcfx` (NEC PC-FX; library id
+TurboGrafx-16 bit-swapped dumps restored to PC Engine bit order.
+
+A `pcecd` disc is identified by the SHA-1 of its normalized program data, the
+key the emulator computes (`nec.pcecd`). The input is the ASCII string
+`TOP-PCECD-PROGRAM-v1` and its terminating zero byte, one byte with the track
+count, then for each track in disc order: its number (one byte), its kind (one
+byte, 0 audio and 1 data), its program sector count (little-endian 32-bit) and
+its program sectors from INDEX 01. A data sector contributes its 2,048 user
+bytes and an audio sector its 2,352 bytes of little-endian stereo PCM. Gaps,
+subcode, raw sector framing and container metadata are excluded, so a CUE/BIN
+set and a CHD of the same disc share one key. `crc32`, `md5` and `size_bytes`
+may stay `pending`. Disc identity for `ldrom2` is not yet defined. `pcfx` (NEC PC-FX; library id
 `nec.pcfx`) is a disc system too and starts empty until disc identity is defined.
 Issue titles use `[PC-FX]` and label `sys:pcfx`.
 
