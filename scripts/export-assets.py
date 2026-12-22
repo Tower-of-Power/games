@@ -41,6 +41,7 @@ def collect(root=ROOT):
               for kind in ('media', 'cheats', 'hacks')}
     files = []
     for kind, pattern, schema in [('media', '*/*/media.json', 'media'),
+                                  ('media', '*/*/front.json', 'cover-reference'),
                                   ('cheats', '*/*.toml', 'cheats'),
                                   ('hacks', '*/*/*/hack.toml', 'hack')]:
         validator = jsonschema.Draft202012Validator(json.loads((root / f'schema/{schema}-v1.schema.json').read_text()))
@@ -54,7 +55,10 @@ def collect(root=ROOT):
             validator.validate(data)
             folder = path.parent
             hosted = [path]
-            if kind == 'media':
+            if schema == 'cover-reference':
+                require(system in {'jag', 'jagcd'}, 'unsupported external cover system')
+                require(not (folder / 'media.json').exists(), 'choose hosted or external cover')
+            elif kind == 'media':
                 for key in ('front', 'back', 'cart', 'title'):
                     if key in data:
                         cap, dims = ((1048576, (1200, 1800)) if key in {'front', 'back'} else
@@ -84,7 +88,7 @@ def collect(root=ROOT):
             # Index data uses fully qualified URLs only for asset references.
             exported = json.loads(json.dumps(data))
             prefix = BASE + folder.relative_to(root).as_posix() + '/'
-            for key in ('front', 'back', 'cart', 'title') if kind == 'media' else ():
+            for key in ('front', 'back', 'cart', 'title') if schema == 'media' else ():
                 if key in exported:
                     exported[key] = prefix + exported[key]
             if 'screenshots' in exported:

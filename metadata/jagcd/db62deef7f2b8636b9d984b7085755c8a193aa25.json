@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "keypad_overlays": {
+    "labels": [
+      "Battle Morph"
+    ],
+    "source": "https://atari-computermuseum.de/j9017.htm"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "default": {
+    "part": "93C46",
+    "bytes": 128,
+    "organization_bits": 16,
+    "source": "https://asterick.github.io/jag-docs/architecture/cartridges.html#eeprom-types-game-saves"
+  },
+  "overrides": {}
+}

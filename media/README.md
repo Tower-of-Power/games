@@ -18,3 +18,10 @@ any proposed asset above 10 MiB. LFS is not a Pages delivery mechanism: material
 objects into the publication artifact, budget LFS bandwidth, and keep the total
 Pages site below 1 GiB. If that cannot fit, use a separately hosted asset service
 and version the index contract before changing URLs.
+
+For Jaguar and Jaguar CD, a cover already published by an approved catalogue
+can be referenced in `media/<system>/<sha1>/front.json` with
+`schema_version`, `source`, `permission` and an external `front` URL.
+See [the reference schema](../schema/cover-reference-v1.schema.json).
+The media endpoint uses the same `{data, url}` structure. The exporter
+publishes the metadata and the client retrieves the cover from its source.

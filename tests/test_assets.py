@@ -34,7 +34,7 @@ class AssetsTests(unittest.TestCase):
     def test_all_systems_empty_and_stable(self):
         first, files = a.collect(self.root)
         self.assertEqual(len(first), 3)
-        self.assertEqual(len(first['media']), 22)
+        self.assertEqual(len(first['media']), 24)
         for systems in first.values():
             self.assertEqual(systems['snes'], dict(schema_version=1, system='snes', games={}))
             self.assertEqual(systems['tdo'], dict(schema_version=1, system='tdo', games={}))
@@ -48,6 +48,22 @@ class AssetsTests(unittest.TestCase):
         self.assertTrue(index['media']['md']['games'][H][0]['data']['front'].endswith('/front.png'))
         data['front'] = '../front.png'
         (folder / 'media.json').write_text(json.dumps(data))
+        with self.assertRaises(Exception):
+            a.collect(self.root)
+
+    def test_jaguar_cover_reference_exports_metadata_only(self):
+        folder = self.root / 'media' / 'jagcd' / H
+        folder.mkdir(parents=True)
+        reference = folder / 'front.json'
+        cover = 'https://atari-computermuseum.de/games/jagboxart/j9069.png'
+        data = dict(schema_version=1, source='Public source', permission='External reference', front=cover)
+        reference.write_text(json.dumps(data))
+        indices, files = a.collect(self.root)
+        self.assertEqual(indices['media']['jagcd']['games'][H][0]['data']['front'], cover)
+        self.assertEqual(files, [reference])
+
+        data['front'] = 'https://example.com/image.png'
+        reference.write_text(json.dumps(data))
         with self.assertRaises(Exception):
             a.collect(self.root)
 

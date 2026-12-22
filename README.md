@@ -8,7 +8,7 @@ and patches retain the licences/permissions recorded in their metadata.
 
 Issue title: `[SYS] Game (Region)`. SYS is GEN, SMS, GG, SG-1000, MCD, 32X,
 32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS, FULL-TOWER, NGP, NGPC, SNES, 3DO, PCE, SGX,
-PCE-CD, LD-ROM2, PC-FX or GBA. World omits the suffix:
+PCE-CD, LD-ROM2, PC-FX, GBA, JAG or JAGCD. World omits the suffix:
 `[GEN] 3 Block Match`; multiple regions retain their list: `(USA, Europe)`.
 Remove revision/version, language and other parenthesized flags from the title;
 preserve the full No-Intro name per dump in the body and applicable labels.
@@ -24,7 +24,7 @@ Hacks, recolors and translations always have their own issue, labelled `kind:hac
 Every index has `schema_version`, `system`, and `games` keyed by full SHA-1;
 asset indices map each hash to an array of `{data, url}` source records. See
 [schema/](schema/) for contracts for parsed TOML, media metadata and JSON exports.
-All twenty-two systems publish all four endpoints, including empty indices.
+All twenty-four systems publish all four endpoints, including empty indices.
 
 **Never attach ROMs or BIOS.** Do not upload disc images, dumps, extracted assets,
 raw logs, private paths or links to private reports. Curated box art, native
@@ -106,7 +106,7 @@ Stable endpoint: `https://tower-of-power.github.io/games/compat/<system>.json`.
 Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase,
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
-suffix. All twenty-two hardware profiles have an endpoint. Disc identity is not yet
+suffix. All twenty-four hardware profiles have an endpoint. Disc identity is not yet
 defined for `mcd`, `32x-cd`, `mega-ld`, `ldrom2` and `pcfx`, so they remain empty. `neogeo` (SNK - Neo Geo,
 AES and MVS cartridges; the emulator's library id is `snk.neogeo`) is empty too:
 a Neo Geo set is several ROM regions, and its identity is not yet defined.
@@ -145,6 +145,17 @@ Issue titles use `[PC-FX]` and label `sys:pcfx`.
 
 `gba` (Nintendo - Game Boy Advance; library id `nintendo.gba`) uses `[GBA]` and
 `sys:gba`. Hash the raw cartridge bytes.
+
+`jag` (Atari Jaguar, library id `atari.jaguar`) uses the SHA-1 of the
+normalized No-Intro cartridge bytes. Use `[JAG]` and `sys:jag`.
+`jagcd` (Atari Jaguar CD, library id `atari.jaguarcd`) uses
+`[JAGCD]` and `sys:jagcd`. The Jaguar CD key is SHA-1 over
+`TOP-JAGUARCD-REDUMP-v1` followed by a zero byte and, in disc track order,
+each Redump BIN's byte count (unsigned 64-bit little-endian) and binary
+SHA-1 (20 bytes). Exclude CUE metadata, subcode, and synthesized gaps.
+The track hashes include pregap sectors stored in the BINs. The key is
+only available after matching and restoring a reviewed session layout.
+See [Jaguar metadata](metadata/README.md).
 
 Hash canonical cartridge bytes without an archive or copier header; normalize
 interleaved formats first. The initial MD journals hash extracted `.md` bytes,
