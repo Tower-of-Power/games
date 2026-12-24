@@ -55,6 +55,22 @@ keys match their `sys:` label suffix. Empty regions mean pending/unknown.
 -->
 ```
 
+One dump can be sold under other names in other regions. An entry may then have
+an optional `names` list, with at most one name for each region:
+
+```json
+"names": [
+  {"region": "usa", "name": "Synthetic Test!", "source": "Front of the box"},
+  {"region": "brazil", "name": "Teste Sintético!", "source": "Cover of the manual"}
+]
+```
+
+A region is one of `usa`, `europe`, `france`, `japan`, `brazil`, `korea`, `asia`
+and `world`. `source` says where the name was read. Write the name as it is
+printed there; do not translate one, and leave out a region whose name is not
+known. When a region has a dump of its own, the name belongs to that dump only.
+`title` stays the full catalogue name, and `regions` keeps its own list.
+
 TODO: complete pending checksums/size from an approved catalogue or local test.
 One hash belongs to only one canonical issue per system. Close duplicates with a
 structured `duplicate_of` canonical issue number; closing alone does not remove

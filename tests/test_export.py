@@ -1,7 +1,10 @@
 import copy
 import importlib.util
+import json
 from pathlib import Path
 import unittest
+
+import jsonschema
 
 spec = importlib.util.spec_from_file_location('exporter', Path(__file__).parents[1] / 'scripts/export-compat.py')
 e = importlib.util.module_from_spec(spec)
@@ -109,6 +112,40 @@ class ExportTests(unittest.TestCase):
             self.issue['body'] = marker('top-identity-v1', self.identity)
             with self.assertRaisesRegex(ValueError, 'disc identity'):
                 self.run_export()
+
+    def run_names(self, names):
+        self.identity['hashes'][0]['names'] = names
+        self.issue['body'] = marker('top-identity-v1', self.identity)
+        return self.run_export()
+
+    def test_names_by_region_are_optional_and_keep_the_schema_version(self):
+        self.assertNotIn('names', self.run_export()['md']['games'][H])
+        usa = {'region': 'usa', 'name': 'Synthetic! / Test!', 'source': 'Box'}
+        brazil = {'region': 'brazil', 'name': 'Teste Sintético!', 'source': 'Manual'}
+        data = self.run_names([usa, brazil])['md']
+        self.assertEqual(data['schema_version'], 1)
+        self.assertEqual(data['games'][H]['names'], [brazil, usa])
+        self.assertEqual(data['games'][H]['title'], 'Synthetic (World)')
+        for kind, value in (('compat', data), ('issue-record', self.identity)):
+            schema = json.loads((Path(e.ROOT) / f'schema/{kind}-v1.schema.json').read_text())
+            jsonschema.validate(value, schema)
+
+    def test_a_france_name_does_not_make_france_a_dump_region(self):
+        self.run_names([{'region': 'france', 'name': 'Essai', 'source': 'Box'}])
+        self.identity['hashes'][0]['regions'] = ['france']
+        self.issue['body'] = marker('top-identity-v1', self.identity)
+        with self.assertRaisesRegex(ValueError, 'invalid regions'):
+            self.run_export()
+
+    def test_invalid_names_fail(self):
+        good = {'region': 'usa', 'name': 'Synthetic', 'source': 'Box'}
+        for names in ([], {}, None, ['usa'], [good, dict(good, name='Other')],
+                      [dict(good, region='mars')], [dict(good, region=['usa'])],
+                      [dict(good, name='')], [dict(good, name=' x')], [dict(good, name='a\nb')],
+                      [dict(good, name='x' * 257)], [dict(good, source='')], [dict(good, name=1)],
+                      [{'region': 'usa', 'name': 'x'}], [dict(good, extra=1)]):
+            with self.subTest(names=names), self.assertRaises(ValueError):
+                self.run_names(names)
 
     def test_ai_cannot_claim_intro_without_screen_or_start_check(self):
         self.auto['observations'][H][0]['state'] = 'intro'

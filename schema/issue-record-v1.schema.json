@@ -80,6 +80,45 @@
               ]
             }
           },
+          "names": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Names of this dump by region, at most one for each region. Optional.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "region",
+                "name",
+                "source"
+              ],
+              "properties": {
+                "region": {
+                  "enum": [
+                    "usa",
+                    "europe",
+                    "france",
+                    "japan",
+                    "brazil",
+                    "korea",
+                    "asia",
+                    "world"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "source": {
+                  "description": "Where the name was read: a box, a manual or a catalogue.",
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              }
+            }
+          },
           "serial": {
             "type": [
               "string",

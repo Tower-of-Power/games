@@ -157,6 +157,11 @@ The track hashes include pregap sectors stored in the BINs. The key is
 only available after matching and restoring a reviewed session layout.
 See [Jaguar metadata](metadata/README.md).
 
+A game may have the optional field `names`: its names by region, each with the
+source where it was read. It lets the emulator show the name of the release the
+player chose. A reader that does not know the field can ignore it, so the schema
+version stays 1. See [the format](CONTRIBUTING.md#maintainer-identity-and-approval).
+
 Hash canonical cartridge bytes without an archive or copier header; normalize
 interleaved formats first. The initial MD journals hash extracted `.md` bytes,
 not the ZIP. A canonical issue contains a `top-identity-v1` JSON block from an

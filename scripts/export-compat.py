@@ -20,6 +20,8 @@ STATES = {'perfect', 'playable', 'ingame', 'intro', 'loads', 'nothing', 'unteste
 CLASSES = {'ok', 'hypotheses', 'device_stop', 'stuck', 'no_picture', 'black',
            'load_error', 'needs_board_profile', 'skipped'}
 REGIONS = {'usa', 'europe', 'japan', 'brazil', 'korea', 'asia', 'world'}
+# A release can have its own name where `regions` says only `europe`.
+NAME_REGIONS = REGIONS | {'france'}
 REPO = 'Tower-of-Power/games'
 URL = f'https://github.com/{REPO}/issues/'
 
@@ -60,6 +62,19 @@ def validate_dump(entry):
     require(size == 'pending' or (type(size) is int and size > 0), 'invalid file size')
 
 
+def validate_names(names):
+    """The names of one dump by region. They are shown to a player, never used as a path."""
+    require(isinstance(names, list) and names, 'names must not be empty')
+    for entry in names:
+        require(isinstance(entry, dict) and set(entry) == {'region', 'name', 'source'}, 'invalid name fields')
+        require(isinstance(entry['region'], str) and entry['region'] in NAME_REGIONS, 'unknown name region')
+        for key in ('name', 'source'):
+            value = entry[key]
+            require(isinstance(value, str) and 0 < len(value) <= 256 and value == value.strip()
+                    and value.isprintable(), f'invalid {key} of a regional name')
+    require(len({entry['region'] for entry in names}) == len(names), 'one name per region')
+
+
 def validate_identity(record):
     require(set(record) <= {'schema_version', 'system', 'hashes', 'duplicate_of'}, 'unknown identity field')
     require(record.get('schema_version') == 1, 'unsupported identity schema')
@@ -70,7 +85,9 @@ def validate_identity(record):
         require(type(record['duplicate_of']) is int and record['duplicate_of'] > 0, 'invalid duplicate target')
     hashes = set()
     for entry in record['hashes']:
-        require(set(entry) == {'sha1', 'title', 'regions', 'serial', 'crc32', 'md5', 'size_bytes'}, 'invalid identity fields')
+        require(set(entry) - {'names'} == {'sha1', 'title', 'regions', 'serial', 'crc32', 'md5', 'size_bytes'}, 'invalid identity fields')
+        if 'names' in entry:
+            validate_names(entry['names'])
         validate_dump(entry)
         digest = sha(entry['sha1'])
         require(digest not in hashes, 'repeated identity hash')
@@ -195,6 +212,8 @@ def export(issues, comments, trust):
                 'auto_fields': auto['fields'] if auto else None,
                 'auto_observed': auto['observed'] if auto else None,
                 'evidence': approved['evidence'] if approved else []}
+            if 'names' in entry:
+                output[system]['games'][digest]['names'] = sorted(entry['names'], key=lambda x: x['region'])
     for number, target, system in duplicates:
         require(number != target and canonical.get(target) == system, 'invalid canonical duplicate reference')
     exported = {f'{system}:{digest}' for system, data in output.items() for digest in data['games']}
