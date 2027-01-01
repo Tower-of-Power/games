@@ -187,4 +187,3 @@ sha1 = "''' + hashlib.sha1(payload).hexdigest() + '"\n[base]' + hashes + '[resul
         index['hacks']['md']['games'][H] *= 2
         with self.assertRaisesRegex(ValueError, 'own issue'):
             a.validate_hacks(index, {'md': {'games': good}})
-
