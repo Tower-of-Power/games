@@ -1,18 +1,19 @@
+# TopEmu opens this file by name and fills system, hashes, regions and build: keep them.
 name: Game problem
 description: Report a game that does not work as it should
 title: "[GEN] Game (Region)"
 body:
   - type: markdown
     attributes:
-      value: "One issue per game with a problem. Search the SHA-1 first, and comment on the issue of the game if there is one. A game that works needs no issue: change its record in compat/ with a pull request. Title: [SYS] Game (Region); omit World and revision/language flags. Modifications (hacks, recolors, translations) need their own issue with kind:hack or homebrew/aftermarket. Identify bad dumps. For 3DO (`[3DO]`, `sys:tdo`), use the raw Redump data-track SHA-1. For Jaguar CD, use the SHA-1 of the Redump track set as described in the README. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a recorded full playthrough. Do not mass-download for pending metadata."
+      value: "One issue per game with a problem. Search the SHA-1 first, and comment on the issue of the game if there is one. A game that works needs no issue: change its record in compat/ with a pull request. Title: [SYS] Game (Region); omit World and revision/language flags. Modifications (hacks, recolors, translations) need their own issue with kind:hack or homebrew/aftermarket. Identify bad dumps. For 3DO (`[3DO]`, `sys:tdo`), use the raw Redump data-track SHA-1. For Jaguar CD, use the SHA-1 of the Redump track set as described in the README. Never attach ROMs or BIOS, discs, dumps, assets or private paths. AI only marks evidenced progress; intro needs title/Start checked and playable/perfect needs a human result. Do not mass-download for pending metadata."
   - type: textarea
     id: title
     attributes:
-      label: Full catalogue title, region and revision
+      label: Full catalogue title
     validations:
       required: true
   - type: textarea
-    id: hash
+    id: hashes
     attributes:
       label: Dump identity per dump (CRC32, MD5, SHA-1, file size in bytes; pending plus TODO if unknown)
     validations:
@@ -25,15 +26,15 @@ body:
     validations:
       required: true
   - type: textarea
-    id: version
+    id: regions
     attributes:
-      label: Emulator version
+      label: Regions, revision and serial (unknown is acceptable)
     validations:
       required: true
   - type: textarea
-    id: commit
+    id: build
     attributes:
-      label: Emulator full commit
+      label: Emulator version and full commit
     validations:
       required: true
   - type: textarea

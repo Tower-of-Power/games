@@ -109,6 +109,8 @@ def load(folder=ROOT / 'compat'):
     output = {}
     for system in SYSTEMS:
         source = (folder / f'{system}.json').read_text()
+        # In Python, $ in a schema pattern also matches before a final newline.
+        require('\\n' not in source, f'{system}: a value must not hold a newline')
         data = json.loads(source, object_pairs_hook=unique)
         validator.validate(data)
         require(data['system'] == system, f'{system}: wrong system')

@@ -121,7 +121,29 @@
                 "required": [
                   "screenshots"
                 ]
-              }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "front"
+                  ]
+                },
+                {
+                  "required": [
+                    "title"
+                  ]
+                },
+                {
+                  "required": [
+                    "screenshots"
+                  ],
+                  "properties": {
+                    "screenshots": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
             },
             "url": {
               "type": "string"

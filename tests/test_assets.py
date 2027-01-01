@@ -60,6 +60,10 @@ class AssetsTests(unittest.TestCase):
         (folder / 'media.json').write_text(json.dumps(one))
         with self.assertRaises(a.jsonschema.ValidationError):
             a.collect(self.root)
+        index = json.loads((self.root / 'schema/media-index-v1.schema.json').read_text())
+        published = dict(schema_version=1, system='md', games={H: [dict(data=one, url=a.BASE + 'media/md')]})
+        with self.assertRaisesRegex(a.jsonschema.ValidationError, 'is not valid under any'):
+            a.jsonschema.validate(published, index)
 
     def test_jaguar_cover_reference_exports_metadata_only(self):
         folder = self.root / 'media' / 'jagcd' / H

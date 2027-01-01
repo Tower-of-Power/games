@@ -160,6 +160,9 @@ class CompatTests(unittest.TestCase):
         path.write_text(f'{{"games": {{"{H}": {record}, "{H}": {record}}}, "schema_version": 1, "system": "md"}}')
         with self.assertRaisesRegex(ValueError, 'repeated key'):
             e.load(self.root)
+        path.write_text(source.replace(H, H + '\\n'))
+        with self.assertRaisesRegex(ValueError, 'newline'):
+            e.load(self.root)
         path.write_text(source.replace('"system": "md"', '"system": "gg"'))
         with self.assertRaisesRegex(ValueError, 'wrong system'):
             e.load(self.root)
