@@ -1,5 +1,283 @@
 {
-  "games": {},
+  "games": {
+    "140de580f222e02b7445bd891fde4c8f264c5428": {
+      "auto_build": "fec6b40581f676c8a7272eb7478db66810401c56",
+      "auto_class": "hypotheses",
+      "auto_fields": 2700,
+      "auto_observed": {
+        "audio": true,
+        "picture": true,
+        "start_checked": false,
+        "title_checked": false
+      },
+      "auto_stale": true,
+      "auto_version": "compat-sweep-0.1.0",
+      "crc32": "5a272202",
+      "evidence": [],
+      "human_build": null,
+      "kind": [
+        "aftermarket",
+        "unlicensed"
+      ],
+      "md5": "88182bcc119b27d1413e4965f57ed938",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 921890,
+      "state": "loads",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "2 Ciclopes and Friends - The Fight Game - Winner Edition (World) (Pt) (Aftermarket) (Unl)",
+      "updated_at": "2026-12-07T21:36:14Z"
+    },
+    "14dd464500557de24f4170d6afbc3be9f7a090df": {
+      "auto_build": "fec6b40581f676c8a7272eb7478db66810401c56",
+      "auto_class": "hypotheses",
+      "auto_fields": 2700,
+      "auto_observed": {
+        "audio": true,
+        "picture": true,
+        "start_checked": false,
+        "title_checked": false
+      },
+      "auto_stale": true,
+      "auto_version": "compat-sweep-0.1.0",
+      "crc32": "65262d54",
+      "evidence": [],
+      "human_build": null,
+      "kind": [
+        "aftermarket",
+        "unlicensed"
+      ],
+      "md5": "a78306246323693a58a3e1cff11ea1cd",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 262144,
+      "state": "loads",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "240p Test Suite (World) (v1.23) (Emu) (Program) (Aftermarket) (Unl)",
+      "updated_at": "2026-12-07T21:36:46Z"
+    },
+    "819877a03ffa75aa9905e30346e2834ece94aa1d": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "crc32": "90fe09ae",
+      "evidence": [],
+      "human_build": null,
+      "issue_number": 6,
+      "issue_url": "https://github.com/Tower-of-Power/games/issues/6",
+      "md5": "0755d95e4b5205974c445720947464bb",
+      "note": "Modified: a GoodGen fixed dump that is not in No-Intro. It bypasses the ROM checksum check of the game. It is the required base of Street Fighter II Remastered, not an equivalent clean dump.",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 3145728,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Street Fighter II' - Special Champion Edition (U) [f1]",
+      "updated_at": "2026-12-08T04:06:21Z"
+    },
+    "8e808ed1f7429f65d9e8a11db2ff1b4e4f96df7c": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "crc32": "a81527b7",
+      "evidence": [],
+      "human_build": null,
+      "issue_number": 6,
+      "issue_url": "https://github.com/Tower-of-Power/games/issues/6",
+      "md5": "e3b495bfb3cce24a35baa0431d19c0bb",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 3145728,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Street Fighter II' - Special Champion Edition (USA) (Virtual Console)",
+      "updated_at": "2026-12-08T04:06:21Z"
+    },
+    "a5aad1d108046d9388e33247610dafb4c6516e0b": {
+      "auto_build": "c4f15d56b0f0826bb2460c65605c2d7b4057b596",
+      "auto_class": "hypotheses",
+      "auto_fields": 2880,
+      "auto_observed": {
+        "audio": false,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/md/a5aad1d108046d9388e33247610dafb4c6516e0b/fight-2.png",
+          "configuration": "Headless Reference presenter; early NTSC overseas Mega Drive, cartridge boot without BIOS/TMSS; default 3-button pads; default DAC; default registered video hypotheses enabled, strict video off; no overclock or synthetic DAC; native capture op, no UI/filter/aspect correction."
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "0.0.10-dev",
+      "crc32": "13fe08a1",
+      "evidence": [],
+      "human_build": null,
+      "issue_number": 6,
+      "issue_url": "https://github.com/Tower-of-Power/games/issues/6",
+      "md5": "94c07e0d90ecb7a7745d5eec376b1d61",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 3145728,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Street Fighter II' - Special Champion Edition (USA)",
+      "updated_at": "2026-12-08T04:21:42Z"
+    },
+    "a91d435642f708eaac5fc597e945c936193d29b1": {
+      "auto_build": "c4f15d56b0f0826bb2460c65605c2d7b4057b596",
+      "auto_class": "hypotheses",
+      "auto_fields": 5340,
+      "auto_observed": {
+        "audio": false,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/hacks/md/819877a03ffa75aa9905e30346e2834ece94aa1d/street-fighter-ii-remastered/fight-2.png",
+          "configuration": "Headless Reference presenter; early NTSC overseas Mega Drive, cartridge boot without BIOS/TMSS; default 3-button pads; default DAC; default registered video hypotheses enabled, strict video off; no overclock or synthetic DAC; native capture op, no UI/filter/aspect correction."
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "0.0.10-dev",
+      "crc32": "fae82b59",
+      "evidence": [],
+      "human_build": null,
+      "issue_number": 7,
+      "issue_url": "https://github.com/Tower-of-Power/games/issues/7",
+      "kind": [
+        "hack"
+      ],
+      "md5": "2d24e59db6939e0a320310e4004f8097",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 3182560,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Street Fighter II Remastered (USA)",
+      "updated_at": "2026-12-08T04:21:42Z"
+    },
+    "bdefe3e08ba7c40f81a4296e694eda08c37a3dec": {
+      "auto_build": "fec6b40581f676c8a7272eb7478db66810401c56",
+      "auto_class": "hypotheses",
+      "auto_fields": 2700,
+      "auto_observed": {
+        "audio": true,
+        "picture": true,
+        "start_checked": false,
+        "title_checked": false
+      },
+      "auto_stale": true,
+      "auto_version": "compat-sweep-0.1.0",
+      "crc32": "06c3e76d",
+      "evidence": [],
+      "human_build": null,
+      "kind": [
+        "aftermarket",
+        "unlicensed"
+      ],
+      "md5": "74748286803ef6a7f0319ae68bfc43dd",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 262144,
+      "state": "loads",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "3 Block Match (World) (Aftermarket) (Unl)",
+      "updated_at": "2026-12-07T21:37:02Z"
+    },
+    "d634e3f04672b8a01c3a6e13f8722d5cbbc6b900": {
+      "auto_build": "fec6b40581f676c8a7272eb7478db66810401c56",
+      "auto_class": "hypotheses",
+      "auto_fields": 2700,
+      "auto_observed": {
+        "audio": true,
+        "picture": true,
+        "start_checked": false,
+        "title_checked": false
+      },
+      "auto_stale": true,
+      "auto_version": "compat-sweep-0.1.0",
+      "crc32": "e5a24999",
+      "evidence": [],
+      "human_build": null,
+      "kind": [
+        "retail"
+      ],
+      "md5": "df666774c0b73e112739b68c8841658b",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "loads",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "3 Ninjas Kick Back (USA)",
+      "updated_at": "2026-12-07T21:37:18Z"
+    },
+    "e0c7b0aae21afae78a8583e631cbf1aba3a49a55": {
+      "auto_build": "fec6b40581f676c8a7272eb7478db66810401c56",
+      "auto_class": "hypotheses",
+      "auto_fields": 2700,
+      "auto_observed": {
+        "audio": true,
+        "picture": true,
+        "start_checked": false,
+        "title_checked": false
+      },
+      "auto_stale": true,
+      "auto_version": "compat-sweep-0.1.0",
+      "crc32": "18fd5a36",
+      "evidence": [],
+      "human_build": null,
+      "kind": [
+        "aftermarket",
+        "unlicensed"
+      ],
+      "md5": "b506790df1a87b7aec194232decfa26b",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1627296,
+      "state": "loads",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "2 Ciclopes e Amigos - Fight Game - Winner Edition - New Challengers (World) (Pt) (Aftermarket) (Unl)",
+      "updated_at": "2026-12-07T21:36:30Z"
+    }
+  },
   "schema_version": 1,
   "system": "md"
 }

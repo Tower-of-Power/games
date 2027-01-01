@@ -2,8 +2,8 @@
 
 `media/<system>/<sha1>/media.json` describes hosted PNG files beside it.
 System keys match compat exports (`md` is GEN). SHA-1 is the canonical cartridge
-hash. Required: `front` cover and `title` screen; optional `back`, `cart`, and
-`screenshots` (0–5). Metadata: `schema_version = 1`, `source`, `permission`.
+hash. At least one picture is required: `front` cover, `title` screen or one of
+`screenshots` (0–5); `back` and `cart` are optional. Metadata: `schema_version = 1`, `source`, `permission`.
 See [schema](../schema/media-v1.schema.json). Sources and permission notes must
 be public and reviewed. Screenshots may be captured by our emulator at native
 resolution, without filters or upscaling. This permission covers curated media;

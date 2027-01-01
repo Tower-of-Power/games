@@ -2,6 +2,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 import jsonschema
@@ -10,178 +11,161 @@ spec = importlib.util.spec_from_file_location('exporter', Path(__file__).parents
 e = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(e)
 H = '0' * 40
-H2 = '1' * 40
+COMMIT = 'a' * 40
+CAPTURE = f'https://tower-of-power.github.io/games/media/md/{H}/fight.png'
 
 
-def marker(name, value):
-    import json
-    return '<!-- ' + name + '\n' + json.dumps(value) + '\n-->'
+def untested(**changes):
+    return dict({'state': 'untested', 'auto_class': None, 'auto_build': None, 'auto_version': None,
+                 'auto_fields': None, 'auto_observed': None, 'auto_stale': False, 'title': 'Synthetic (World)',
+                 'updated_at': '2026-12-05T00:00:00Z', 'serial': None, 'regions': ['world'], 'human_build': None,
+                 'evidence': [], 'tested_by': [], 'crc32': 'pending', 'md5': 'pending',
+                 'size_bytes': 'pending'}, **changes)
 
 
-class ExportTests(unittest.TestCase):
+def swept(**changes):
+    return untested(**dict({'state': 'loads', 'auto_class': 'hypotheses', 'auto_build': COMMIT,
+                            'auto_version': '0.1.0', 'auto_fields': 2700, 'tested_by': ['ai'],
+                            'auto_observed': observed()}, **changes))
+
+
+def observed(**changes):
+    return dict({'picture': True, 'audio': True, 'title_checked': False, 'start_checked': False}, **changes)
+
+
+class CompatTests(unittest.TestCase):
     def setUp(self):
-        self.identity = {'schema_version': 1, 'system': 'md', 'hashes': [
-            {'sha1': H, 'title': 'Synthetic (World)', 'regions': ['world'], 'serial': None, 'crc32': 'pending', 'md5': 'pending', 'size_bytes': 'pending'}]}
-        self.issue = {'number': 1, 'user': {'login': 'trusted'},
-            'body': marker('top-identity-v1', self.identity), 'state': 'closed',
-            'labels': [{'name': 'sys:gen'}, {'name': 'state:perfect'}],
-            'created_at': '2026-12-01T00:00:00Z', 'updated_at': '2026-12-07T00:00:00Z'}
-        self.trust = {'identity_authors': ['trusted'], 'automation_authors': ['bot'], 'curation': {}}
-        self.auto = {'schema_version': 1, 'observations': {H: [
-            {'build': 'a' * 8, 'date': '2026-12-05T00:00:00Z', 'class': 'hypotheses',
-             'fields': 2700, 'stale': True, 'notes': 'Synthetic observation', 'version': '0.1.0',
-             'state': 'loads', 'dump': {'crc32': 'pending', 'md5': 'pending', 'size_bytes': 'pending'},
-             'observed': {'picture': True, 'audio': True, 'title_checked': False, 'start_checked': False}}]}}
-        self.comment = {'user': {'login': 'bot'}, 'body': marker('top-auto-v1', self.auto)}
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        for system in e.SYSTEMS:
+            self.write(system, {})
 
-    def run_export(self, issues=None, comments=None):
-        return e.export(issues or [self.issue], comments or {}, self.trust)
+    def write(self, system, games):
+        (self.root / f'{system}.json').write_text(e.text({'schema_version': 1, 'system': system, 'games': games}))
 
-    def test_closed_identity_kept_and_labels_do_not_approve(self):
-        data = self.run_export()
-        self.assertEqual(data['md']['games'][H]['state'], 'untested')
-        self.assertEqual(data['mcd']['games'], {})
-        self.assertEqual(data['md']['games'][H]['updated_at'], '2026-12-01T00:00:00Z')
+    def load(self, game, system='md'):
+        self.write(system, {H: game})
+        return e.load(self.root)[system]['games'][H]
 
-    def test_trusted_observation_and_deterministic_output(self):
-        data = self.run_export(comments={1: [self.comment]})
-        self.assertEqual(data, self.run_export(comments={1: [self.comment]}))
-        game = data['md']['games'][H]
-        self.assertEqual(game['auto_class'], 'hypotheses')
-        self.assertTrue(game['auto_stale'])
-        self.assertEqual(game['updated_at'], '2026-12-05T00:00:00Z')
+    def rejects(self, game, message=''):
+        with self.assertRaisesRegex((ValueError, jsonschema.ValidationError), message):
+            self.load(game)
 
-    def test_spoofed_comment_ignored(self):
-        self.comment['user']['login'] = 'stranger'
-        self.assertIsNone(self.run_export(comments={1: [self.comment]})['md']['games'][H]['auto_class'])
+    def test_the_committed_records_are_valid(self):
+        self.assertEqual(set(e.load()), set(e.SYSTEMS))
 
-    def test_duplicate_hash_fails(self):
-        second = copy.deepcopy(self.issue)
-        second['number'] = 2
-        with self.assertRaisesRegex(ValueError, 'two canonical'):
-            self.run_export(issues=[self.issue, second])
+    def test_a_game_needs_no_issue(self):
+        self.assertNotIn('issue_number', self.load(untested()))
+        self.assertEqual(self.load(swept())['state'], 'loads')
 
-    def test_unknown_class_fails(self):
-        self.auto['observations'][H][0]['class'] = 'playable'
-        self.comment['body'] = marker('top-auto-v1', self.auto)
-        with self.assertRaisesRegex(ValueError, 'AI state exceeds|unknown automated'):
-            self.run_export(comments={1: [self.comment]})
+    def test_an_issue_is_a_number_with_its_own_url(self):
+        self.load(untested(issue_number=7, issue_url=e.URL + '7'))
+        self.rejects(untested(issue_number=7), 'issue_url')
+        self.rejects(untested(issue_url=e.URL + '7'), 'issue_number')
+        self.rejects(untested(issue_number=7, issue_url=e.URL + '8'), 'does not match')
 
-    def test_hash_approval_does_not_spread(self):
-        self.identity['hashes'].append({'sha1': H2, 'title': 'Synthetic rev 2', 'regions': ['usa'], 'serial': None, 'crc32': 'pending', 'md5': 'pending', 'size_bytes': 'pending'})
-        self.issue['body'] = marker('top-identity-v1', self.identity)
-        self.trust['curation']['md:' + H] = {'state': 'playable', 'build': 'a' * 40,
-            'date': '2026-12-06T00:00:00Z',
-            'evidence': [e.URL + '1#issuecomment-123']}
-        games = self.run_export()['md']['games']
-        self.assertEqual(games[H]['state'], 'playable')
-        self.assertEqual(games[H2]['state'], 'untested')
+    def test_the_automated_state_is_what_the_evidence_supports(self):
+        gameplay = observed(gameplay={'configuration': 'NTSC, joystick', 'capture': CAPTURE})
+        for state, changes in (('untested', {'auto_class': 'skipped', 'tested_by': []}),
+                               ('nothing', {'auto_class': 'stuck'}), ('nothing', {'auto_fields': 0}),
+                               ('loads', {}), ('intro', {'auto_observed': observed(title_checked=True)}),
+                               ('intro', {'auto_observed': observed(start_checked=True)}),
+                               ('ingame', {'auto_observed': gameplay})):
+            with self.subTest(state=state, changes=changes):
+                self.assertEqual(self.load(swept(state=state, **changes))['state'], state)
+                for other in e.json.loads((e.ROOT / 'schema/compat-v1.schema.json').read_text())['properties'][
+                        'games']['additionalProperties']['properties']['state']['enum']:
+                    if other != state:
+                        self.rejects(swept(**dict(changes, state=other)), 'AI state')
 
-    def test_newest_observation_wins(self):
-        newer = copy.deepcopy(self.auto['observations'][H][0])
-        newer.update(build='b' * 8, date='2026-12-06T00:00:00Z', **{'class': 'ok'})
-        self.auto['observations'][H].insert(0, newer)
-        self.comment['body'] = marker('top-auto-v1', self.auto)
-        self.assertEqual(self.run_export(comments={1: [self.comment]})['md']['games'][H]['auto_class'], 'ok')
+    def test_gameplay_requires_a_public_capture_configuration_commit_and_fields(self):
+        gameplay = {'configuration': 'NTSC, joystick', 'capture': CAPTURE}
+        good = swept(state='ingame', auto_observed=observed(gameplay=gameplay))
+        self.load(good)
+        self.rejects(dict(good, auto_build='a' * 8), 'gameplay requires')
+        self.rejects(dict(good, auto_observed=observed(picture=False, gameplay=gameplay)), 'gameplay requires')
+        self.rejects(dict(good, auto_fields=0, state='nothing'), 'gameplay requires')
+        for bad in ({'capture': CAPTURE}, {'configuration': 'x'}, dict(gameplay, capture='/private/fight.png')):
+            self.rejects(dict(good, auto_observed=observed(gameplay=bad)))
 
-    def test_structured_duplicate_excluded(self):
-        duplicate = copy.deepcopy(self.issue)
-        duplicate['number'] = 2
-        record = dict(self.identity, duplicate_of=1)
-        duplicate['body'] = marker('top-identity-v1', record)
-        self.assertEqual(len(self.run_export(issues=[self.issue, duplicate])['md']['games']), 1)
+    def test_automated_evidence_is_complete_or_absent(self):
+        for key in e.AUTO:
+            self.rejects(swept(**{key: None}))
+        self.rejects(untested(auto_stale=True), 'stale')
+        self.rejects(swept(auto_class='playable'))
+        self.rejects(swept(tested_by=[]), 'tested_by')
 
-    def test_untrusted_identity_and_disc_identity_rejected(self):
-        self.issue['user']['login'] = 'stranger'
-        with self.assertRaisesRegex(ValueError, 'untrusted identity'):
-            self.run_export()
-        self.issue['user']['login'] = 'trusted'
-        self.identity['system'] = 'mcd'
-        self.issue['body'] = marker('top-identity-v1', self.identity)
-        with self.assertRaisesRegex(ValueError, 'disc identity'):
-            self.run_export()
+    def test_a_human_result_needs_a_commit_and_public_evidence(self):
+        link = e.URL + '7#issuecomment-123'
+        good = swept(state='playable', human_build=COMMIT, evidence=[link], tested_by=['ai', 'human'])
+        self.assertEqual(self.load(good)['state'], 'playable')
+        self.load(untested(state='perfect', human_build=COMMIT, evidence=[link], tested_by=['human']))
+        self.rejects(dict(good, evidence=[]), 'human result')
+        self.rejects(dict(good, human_build=None), 'human result')
+        self.rejects(dict(good, human_build='a' * 8))
+        self.rejects(dict(good, evidence=['https://example.com/report']))
+        self.rejects(dict(good, tested_by=['ai']), 'tested_by')
+        self.rejects(dict(good, state='untested'), 'tested state')
 
-    def test_pc_engine_systems_publish_and_reject_disc_identity(self):
-        for system in ('pce', 'sgx', 'pcecd', 'gba'):
-            self.identity['system'] = system
-            self.issue['body'] = marker('top-identity-v1', self.identity)
-            self.issue['labels'][0] = {'name': 'sys:' + system}
-            self.assertIn(H, self.run_export()[system]['games'])
-        for system in ('ldrom2', 'pcfx'):
-            self.identity['system'] = system
-            self.issue['body'] = marker('top-identity-v1', self.identity)
-            with self.assertRaisesRegex(ValueError, 'disc identity'):
-                self.run_export()
+    def test_titles_dates_regions_and_checksums(self):
+        for title in ('', ' x', 'a/b', 'a\\b', 'a\nb', 'x' * 257):
+            with self.subTest(title=title):
+                self.rejects(untested(title=title))
+        self.rejects(untested(updated_at='2026-12-05'), 'timestamp')
+        self.rejects(untested(regions=['world', 'usa']), 'sorted')
+        self.rejects(untested(regions=['france']))
+        self.rejects(untested(crc32='0' * 7))
+        self.rejects(untested(size_bytes=0))
+        self.rejects(untested(extra=1))
 
-    def run_names(self, names):
-        self.identity['hashes'][0]['names'] = names
-        self.issue['body'] = marker('top-identity-v1', self.identity)
-        return self.run_export()
-
-    def test_names_by_region_are_optional_and_keep_the_schema_version(self):
-        self.assertNotIn('names', self.run_export()['md']['games'][H])
+    def test_names_by_region(self):
         usa = {'region': 'usa', 'name': 'Synthetic! / Test!', 'source': 'Box'}
         brazil = {'region': 'brazil', 'name': 'Teste Sintético!', 'source': 'Manual'}
-        data = self.run_names([usa, brazil])['md']
-        self.assertEqual(data['schema_version'], 1)
-        self.assertEqual(data['games'][H]['names'], [brazil, usa])
-        self.assertEqual(data['games'][H]['title'], 'Synthetic (World)')
-        for kind, value in (('compat', data), ('issue-record', self.identity)):
-            schema = json.loads((Path(e.ROOT) / f'schema/{kind}-v1.schema.json').read_text())
-            jsonschema.validate(value, schema)
+        france = {'region': 'france', 'name': 'Essai', 'source': 'Box'}
+        self.assertEqual(self.load(untested(names=[brazil, france, usa]))['title'], 'Synthetic (World)')
+        for names in ([], {}, None, ['usa'], [usa, brazil], [usa, dict(usa, name='Other')],
+                      [dict(usa, region='mars')], [dict(usa, name='')], [dict(usa, name=' x')],
+                      [dict(usa, name='a\nb')], [dict(usa, name='x' * 257)], [dict(usa, source='')],
+                      [dict(usa, name=1)], [{'region': 'usa', 'name': 'x'}], [dict(usa, extra=1)]):
+            with self.subTest(names=names):
+                self.rejects(untested(names=names))
 
-    def test_a_france_name_does_not_make_france_a_dump_region(self):
-        self.run_names([{'region': 'france', 'name': 'Essai', 'source': 'Box'}])
-        self.identity['hashes'][0]['regions'] = ['france']
-        self.issue['body'] = marker('top-identity-v1', self.identity)
-        with self.assertRaisesRegex(ValueError, 'invalid regions'):
-            self.run_export()
+    def test_optional_facts_about_a_modification(self):
+        base = {'title': 'Base (Japan)', 'sha1': '1' * 40, 'crc32': 'pending', 'md5': 'pending', 'size_bytes': 4}
+        self.load(untested(kind=['hack'], note='Pre-patched.', catalogue='https://example.com/dat', base=base))
+        self.rejects(untested(kind=['remix']))
+        self.rejects(untested(note=''))
+        self.rejects(untested(catalogue='/home/dat'))
+        self.rejects(untested(base={'title': 'Base'}))
 
-    def test_invalid_names_fail(self):
-        good = {'region': 'usa', 'name': 'Synthetic', 'source': 'Box'}
-        for names in ([], {}, None, ['usa'], [good, dict(good, name='Other')],
-                      [dict(good, region='mars')], [dict(good, region=['usa'])],
-                      [dict(good, name='')], [dict(good, name=' x')], [dict(good, name='a\nb')],
-                      [dict(good, name='x' * 257)], [dict(good, source='')], [dict(good, name=1)],
-                      [{'region': 'usa', 'name': 'x'}], [dict(good, extra=1)]):
-            with self.subTest(names=names), self.assertRaises(ValueError):
-                self.run_names(names)
+    def test_systems_without_a_defined_identity_stay_empty(self):
+        for system in sorted(e.NO_IDENTITY):
+            with self.subTest(system=system), self.assertRaisesRegex(ValueError, 'identity is not defined'):
+                self.load(untested(), system)
+            self.write(system, {})
+        for system in sorted(set(e.SYSTEMS) - e.NO_IDENTITY):
+            self.assertIn('title', self.load(untested(), system))
 
-    def test_ai_cannot_claim_intro_without_screen_or_start_check(self):
-        self.auto['observations'][H][0]['state'] = 'intro'
-        self.comment['body'] = marker('top-auto-v1', self.auto)
-        with self.assertRaisesRegex(ValueError, 'AI state exceeds'):
-            self.run_export(comments={1: [self.comment]})
+    def test_files_are_complete_canonical_and_free_of_repeated_hashes(self):
+        good = copy.deepcopy(untested())
+        self.load(good)
+        path = self.root / 'md.json'
+        source = path.read_text()
+        path.write_text(json.dumps(json.loads(source)))
+        with self.assertRaisesRegex(ValueError, '--format'):
+            e.load(self.root)
+        record = json.dumps(good)
+        path.write_text(f'{{"games": {{"{H}": {record}, "{H}": {record}}}, "schema_version": 1, "system": "md"}}')
+        with self.assertRaisesRegex(ValueError, 'repeated key'):
+            e.load(self.root)
+        path.write_text(source.replace('"system": "md"', '"system": "gg"'))
+        with self.assertRaisesRegex(ValueError, 'wrong system'):
+            e.load(self.root)
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'one file per system'):
+            e.load(self.root)
 
-    def test_ai_cannot_claim_playability_without_playthrough(self):
-        self.auto['observations'][H][0]['state'] = 'playable'
-        self.comment['body'] = marker('top-auto-v1', self.auto)
-        with self.assertRaisesRegex(ValueError, 'AI state exceeds'):
-            self.run_export(comments={1: [self.comment]})
 
-    def test_ai_gameplay_requires_public_capture_configuration_commit_and_fields(self):
-        item = self.auto['observations'][H][0]
-        item.update(state='ingame', build='a'*40)
-        gameplay = {'configuration':'NTSC USA, default hypotheses, 3-button pad',
-                    'capture':'https://tower-of-power.github.io/games/media/md/' + H + '/fight.png'}
-        item['observed']['gameplay'] = gameplay
-        def run():
-            self.comment['body'] = marker('top-auto-v1', self.auto)
-            return self.run_export(comments={1:[self.comment]})['md']['games'][H]
-        result = run()
-        self.assertEqual(result['state'], 'ingame')
-        self.assertEqual(result['tested_by'], ['ai'])
-        for key in ('configuration', 'capture'):
-            value = gameplay.pop(key)
-            with self.assertRaises(ValueError): run()
-            gameplay[key] = value
-        for key, invalid in [('build','a'*8), ('fields',0), ('state','playable'), ('state','perfect')]:
-            value = item[key]; item[key] = invalid
-            with self.assertRaises(ValueError): run()
-            item[key] = value
-        gameplay['capture'] = '/private/fight.png'
-        with self.assertRaises(ValueError): run()
-        del item['observed']['gameplay']
-        with self.assertRaises(ValueError): run()
-        item['state'] = 'intro'; item['observed']['start_checked'] = True
-        self.assertEqual(run()['state'], 'intro')
+if __name__ == '__main__':
+    unittest.main()

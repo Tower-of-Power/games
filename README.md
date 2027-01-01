@@ -1,22 +1,24 @@
 # Tower of Power games
 
-Compatibility issues, hosted media, validated cheats and hosted hack patches for
-Tower of Power. One compatibility issue per **system + game + region**, with
-multiple revisions/dumps and their hashes inside it. Exact editions can behave
-differently. Tooling and original documentation are MIT licensed; media, cheats
+Compatibility records, hosted media, validated cheats and hosted hack patches for
+Tower of Power. Compatibility is one record per dump, keyed by SHA-1, in
+[compat/](compat/). Exact editions can behave differently, so each dump has its own
+record. Tooling and original documentation are MIT licensed; media, cheats
 and patches retain the licences/permissions recorded in their metadata.
+
+An issue is for a **problem**: one issue per game that does not work as it should,
+linked from the record with `issue_number`. A game without a known problem has no
+issue. Each hosted hack also has its own issue, where the author can object.
 
 Issue title: `[SYS] Game (Region)`. SYS is GEN, SMS, GG, SG-1000, MCD, 32X,
 32X-CD, MEGA-LD, GEN-MSU, GEN-MDPLUS, FULL-TOWER, NGP, NGPC, SNES, 3DO, PCE, SGX,
-PCE-CD, LD-ROM2, PC-FX, GBA, JAG or JAGCD. World omits the suffix:
+PCE-CD, LD-ROM2, PC-FX, GBA, JAG, JAGCD or A2600. World omits the suffix:
 `[GEN] 3 Block Match`; multiple regions retain their list: `(USA, Europe)`.
-Remove revision/version, language and other parenthesized flags from the title;
-preserve the full No-Intro name per dump in the body and applicable labels.
-Hacks, recolors and translations always have their own issue, labelled `kind:hack`.
+Remove revision/version, language and other parenthesized flags from the title.
 
 | Part | Source | Pages JSON per system |
 | --- | --- | --- |
-| Compatibility | Canonical issues and curated records | `compat/<system>.json` |
+| Compatibility | [compat/<system>.json](compat/) | `compat/<system>.json` |
 | Hosted covers, title screen, up to 5 screenshots | [media/<system>/<sha1>/](media/README.md) | `index/media/<system>.json` |
 | Validated Game Genie / PAR / RAM codes | [cheats/<system>/<sha1>.toml](cheats/README.md) | `index/cheats/<system>.json` |
 | Hosted IPS/BPS/UPS patch plus hack.toml | [hacks/<system>/<base-sha1>/<hack-id>/](hacks/README.md) | `index/hacks/<system>.json` |
@@ -24,7 +26,7 @@ Hacks, recolors and translations always have their own issue, labelled `kind:hac
 Every index has `schema_version`, `system`, and `games` keyed by full SHA-1;
 asset indices map each hash to an array of `{data, url}` source records. See
 [schema/](schema/) for contracts for parsed TOML, media metadata and JSON exports.
-All twenty-four systems publish all four endpoints, including empty indices.
+All twenty-five systems publish all four endpoints, including empty indices.
 
 **Never attach ROMs or BIOS.** Do not upload disc images, dumps, extracted assets,
 raw logs, private paths or links to private reports. Curated box art, native
@@ -57,32 +59,29 @@ would require a recorded full playthrough. Image/audio detection and
 are not claims of perfection. Every report states version/commit, fields or
 progress, configuration and observed evidence. The initial `fec6b405` sweep is
 stale; newer fixes may already resolve its failures. Raw source classes such as
-`hypotheses` remain in comments/JSON; labels summarize only the latest sweep.
-Human states and reports are preserved when automated observations are updated.
+`hypotheses` remain in the record. A record holds the latest automated
+observation; older ones are in the Git history. A human state is preserved when
+the automated observation is updated.
 
 ## Report a result
 
-Search by full SHA-1 and catalogue title. Comment on the canonical issue with
-[the test report template](templates/test-report.md), or open **Game entry** if
-missing. The assisted **Test report** form is an intake issue requiring the
-canonical issue number; maintainers incorporate it and close the duplicate intake.
+If a game has a problem, look for its issue by full SHA-1 and catalogue title and
+comment there with [the test report template](templates/test-report.md). If there
+is none, open a **Game problem** issue. If a game works, change its record in
+`compat/<system>.json` with a pull request; see [contributing](CONTRIBUTING.md).
 
-For **each dump**, include **CRC32, MD5, SHA-1 and file size in bytes**. If unavailable,
-write **pending** and a TODO; never guess or mass-download to complete metadata.
+Include **CRC32, MD5, SHA-1 and file size in bytes** of the dump. If unavailable,
+write **pending**; never guess or mass-download to complete metadata.
 Include emulator version/full commit, OS, configuration, reproduction, observed
-progress and expected result. The initial journals retained SHA-1 only; the five pilot
-CRC32, MD5 and sizes have now been measured from the exact SHA-1-matched ROMs.
-Unmeasured historical entries remain pending.
+progress and expected result.
 
-Hacks, recolors, translations and other modifications **always get their own
-issue**, tagged `kind:hack`, plus other applicable kind labels.
-Never reuse the original game's thread. Within the same unmodified family, list
-the good dump hashes and explicitly note a known bad dump as bad; do not silently
-treat it as an equivalent good edition. Group unmodified revisions by system, game and region; preserve their full dump names.
+Hacks, recolors, translations and other modifications have their own record, with
+`kind` `hack` and the original dump in `base`. Never reuse the issue of the
+original game for a problem of a modification. Say so in `note` when a dump is
+known to be bad; do not silently treat it as an equivalent good edition.
 
-For Super Nintendo / Super Famicom, use the SNES forms for compatibility
-reports, cheats, and hacks/translations. Put MSU-1 pack details in the SNES
-compatibility report. See the [cheat formats](cheats/README.md#snes-code-formats)
+For Super Nintendo / Super Famicom, use the SNES forms for cheats and
+hacks/translations. Put MSU-1 pack details in the **Game problem** issue. See the [cheat formats](cheats/README.md#snes-code-formats)
 and [SNES patch declarations](hacks/README.md#snes-patch-declarations).
 
 ## Labels
@@ -92,11 +91,11 @@ The complete approved taxonomy, with group-consistent colors, lives in
 records evidenced progress; `tested-by:*` identifies testers; `kind:*`, `region:*`,
 `feat:*` and `issue:*` describe known metadata. Features are added only with
 evidence. Unknown region has no region label, rather than a guessed value.
+Labels sort the issues; they are never read into the records.
 `sys:full-tower` means games using the full cartridge-based hardware stack.
 
-Latest sweep labels: `auto:runs`, `auto:stuck-boot`, `auto:no-picture`, `auto:black`,
-`auto:vdp-stop`, `auto:load-error`, `auto:needs-board`. `ok` and `hypotheses` map to
-`auto:runs`; a skipped run has no result label. Raw automatic results never
+Sweep labels: `auto:runs`, `auto:stuck-boot`, `auto:no-picture`, `auto:black`,
+`auto:vdp-stop`, `auto:load-error`, `auto:needs-board`. Raw automatic results never
 replace a human state.
 
 ## Public JSON v1
@@ -106,7 +105,7 @@ Stable endpoint: `https://tower-of-power.github.io/games/compat/<system>.json`.
 Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase,
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
-suffix. All twenty-four hardware profiles have an endpoint. Disc identity is not yet
+suffix. All twenty-five hardware profiles have an endpoint. Disc identity is not yet
 defined for `mcd`, `32x-cd`, `mega-ld`, `ldrom2` and `pcfx`, so they remain empty. `neogeo` (SNK - Neo Geo,
 AES and MVS cartridges; the emulator's library id is `snk.neogeo`) is empty too:
 a Neo Geo set is several ROM regions, and its identity is not yet defined.
@@ -143,6 +142,9 @@ may stay `pending`. Disc identity for `ldrom2` is not yet defined. `pcfx` (NEC P
 `nec.pcfx`) is a disc system too and starts empty until disc identity is defined.
 Issue titles use `[PC-FX]` and label `sys:pcfx`.
 
+`a2600` (Atari - 2600; library id `atari.2600`) uses `[A2600]` and `sys:a2600`.
+Hash the raw cartridge bytes.
+
 `gba` (Nintendo - Game Boy Advance; library id `nintendo.gba`) uses `[GBA]` and
 `sys:gba`. Hash the raw cartridge bytes.
 
@@ -157,24 +159,26 @@ The track hashes include pregap sectors stored in the BINs. The key is
 only available after matching and restoring a reviewed session layout.
 See [Jaguar metadata](metadata/README.md).
 
+A record may have optional fields. `issue_number` and `issue_url` are present only
+when the game has an issue. `kind` says what the dump is, `note` is a short remark,
+`catalogue` links where the identity was read, and `base` is the dump that a
+modification was made from.
+
 A game may have the optional field `names`: its names by region, each with the
 source where it was read. It lets the emulator show the name of the release the
 player chose. A reader that does not know the field can ignore it, so the schema
-version stays 1. See [the format](CONTRIBUTING.md#maintainer-identity-and-approval).
+version stays 1. See [the format](CONTRIBUTING.md#the-record-of-a-dump).
 
 Hash canonical cartridge bytes without an archive or copier header; normalize
 interleaved formats first. The initial MD journals hash extracted `.md` bytes,
-not the ZIP. A canonical issue contains a `top-identity-v1` JSON block from an
-explicitly trusted identity author. Human approval lives per hash in reviewed
-`config/trust.json` records, so labels alone do not approve other revisions.
-AI evidence is accepted only from authorized comment authors, never just a marker.
+not the ZIP.
 
-Closed canonical issues remain in JSON. Structured `duplicate_of` points to a
-canonical issue and excludes a duplicate. Invalid metadata fails the entire
-build and preserves the last deployed snapshot. Generation is deterministic;
-`updated_at` comes from accepted observation/approval dates and issue creation,
-never generation time or unrelated discussion edits.
+Invalid records fail the entire build and preserve the last deployed snapshot.
+Generation is deterministic; `updated_at` is the date of the latest accepted
+observation or approval, never the generation time.
 
-The Action rebuilds all systems on issue/comment events and daily, then publishes
-one Pages artifact. This is data publication, not an emulator CI gate. The Action also validates the three hosted catalogues and copies only listed
-assets into the same atomic Pages artifact. There are no ROMs or emulator source here. See [contributing](CONTRIBUTING.md).
+The Action validates every pull request. On a push to `main` it also rebuilds all
+systems, validates the three hosted catalogues, and publishes the records and the
+listed assets as one atomic Pages artifact. It does not read issues. This is data
+publication, not an emulator CI gate. There are no ROMs or emulator source here.
+See [contributing](CONTRIBUTING.md).

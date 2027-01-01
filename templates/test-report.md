@@ -1,5 +1,4 @@
 ## Test report
-- Canonical game issue: #
 - No-Intro title and hardware system:
 - Dump identity (repeat for every dump):
   - CRC32:
@@ -24,8 +23,7 @@
 
 Never attach ROMs or BIOS, disc images, dumps, assets, raw logs or private paths.
 Missing CRC32/MD5/size: say pending and add a TODO; do not mass-download.
-Hacks, recolors, translations and other modifications always have their own issue,
-with kind:hack or kind:homebrew/aftermarket as appropriate; never reuse an original
-thread. List good dump hashes and note a known bad dump explicitly.
+Hacks, recolors, translations and other modifications never share the issue of the
+original game. List good dump hashes and note a known bad dump explicitly.
 AI sets only evidenced state: a short sweep without a title/Start check is at most
 loads (boot failure: nothing); playable/perfect needs a recorded full playthrough.
