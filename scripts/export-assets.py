@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import shutil
 import struct
-import subprocess
 import tomllib
 
 import jsonschema
@@ -105,35 +104,45 @@ def collect(root=ROOT):
     return result, files
 
 
-def validate_issues(indices, fetch_issue):
+def validate_captures(indices, compatibility):
+    """A gameplay capture is a hosted picture of the same dump."""
+    captures = {system: {} for system in compatibility}
+    for kind in ('media', 'hacks'):
+        for system, snapshot in indices[kind].items():
+            for digest, entries in snapshot['games'].items():
+                for data in (entry['data'] for entry in entries):
+                    dump = data['result']['sha1'] if kind == 'hacks' else digest
+                    for picture in data.get('screenshots', []):
+                        captures[system][picture] = dump
+    for system, snapshot in compatibility.items():
+        for digest, game in snapshot['games'].items():
+            gameplay = (game['auto_observed'] or {}).get('gameplay')
+            require(gameplay is None or captures[system].get(gameplay['capture']) == digest,
+                    f'{system} {digest}: the capture is not a hosted screenshot of this dump')
+
+
+def validate_hacks(indices, compatibility):
+    """A hosted hack and its base game are both compatibility records.
+
+    The numbers in hack.toml are identifiers that the app needs. A record has an
+    issue only while the game has a problem, and then it is the same number.
+    """
     seen_issues = set()
-    cache = {}
-    def fetch(number):
-        if number not in cache:
-            cache[number] = fetch_issue(number)
-        return cache[number]
-    for snapshot in indices['hacks'].values():
+    for system, snapshot in indices['hacks'].items():
+        games = compatibility[system]['games']
         for entries in snapshot['games'].values():
             for entry in entries:
                 data = entry['data']
                 number = data['issue_number']
                 require(number not in seen_issues, 'each hack needs its own issue')
                 seen_issues.add(number)
-                issue = fetch(number)
-                labels = {label['name'] for label in issue['labels']}
-                system_label = f'sys:{compat.SYSTEM_LABELS[snapshot["system"]]}'
-                require('pull_request' not in issue and 'kind:hack' in labels and
-                        system_label in labels, 'hack issue requires kind:hack and matching system')
-                game = fetch(data['game_issue'])
-                labels = {label['name'] for label in game['labels']}
-                require('pull_request' not in game and 'kind:hack' not in labels and
-                        system_label in labels, 'game_issue must be a non-hack game issue with matching system')
-                identity = compat.block(game.get('body'), 'top-identity-v1')
-                require(identity is not None, 'game_issue requires a game identity')
-                compat.validate_identity(identity)
-                require(identity['system'] == snapshot['system'] and
-                        any(d['sha1'] == data['base']['sha1'] for d in identity['hashes']),
-                        'game_issue must list base.sha1')
+                hack = games.get(data['result']['sha1'], {})
+                require('hack' in hack.get('kind', []) and hack.get('issue_number', number) == number,
+                        'result.sha1 requires a compatibility record of kind hack, without another issue')
+                base = games.get(data['base']['sha1'])
+                require(base is not None and 'hack' not in base.get('kind', [])
+                        and base.get('issue_number', data['game_issue']) == data['game_issue'] != number,
+                        'base.sha1 requires a compatibility record of a game, without another issue')
 
 
 def main():
@@ -141,8 +150,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     indices, files = collect()  # No output until all assets validate.
-    validate_issues(indices, lambda number: json.loads(subprocess.check_output(
-        ['gh', 'api', f'repos/{compat.REPO}/issues/{number}'], text=True)))
+    records = compat.load()
+    validate_hacks(indices, records)
+    validate_captures(indices, records)
     for kind, systems in indices.items():
         folder = args.output / 'index' / kind
         folder.mkdir(parents=True, exist_ok=True)

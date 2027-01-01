@@ -35,7 +35,8 @@
         "pcfx",
         "gba",
         "jag",
-        "jagcd"
+        "jagcd",
+        "a2600"
       ]
     },
     "games": {
@@ -59,8 +60,7 @@
               "required": [
                 "schema_version",
                 "source",
-                "permission",
-                "front"
+                "permission"
               ],
               "properties": {
                 "schema_version": {
@@ -119,10 +119,31 @@
               },
               "then": {
                 "required": [
-                  "title",
                   "screenshots"
                 ]
-              }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "front"
+                  ]
+                },
+                {
+                  "required": [
+                    "title"
+                  ]
+                },
+                {
+                  "required": [
+                    "screenshots"
+                  ],
+                  "properties": {
+                    "screenshots": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
             },
             "url": {
               "type": "string"

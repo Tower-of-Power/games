@@ -37,7 +37,8 @@
         "pcfx",
         "gba",
         "jag",
-        "jagcd"
+        "jagcd",
+        "a2600"
       ]
     },
     "games": {
@@ -53,8 +54,6 @@
           "state",
           "auto_class",
           "title",
-          "issue_number",
-          "issue_url",
           "updated_at",
           "serial",
           "regions",
@@ -98,11 +97,13 @@
           },
           "title": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "maxLength": 256
           },
           "issue_number": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "The issue of a game with a known problem, or of a hosted hack. Optional."
           },
           "issue_url": {
             "type": "string",
@@ -177,20 +178,24 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "pattern": "^[0-9a-f]{40}$"
           },
           "auto_build": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "pattern": "^[0-9a-f]{8,40}$"
           },
           "evidence": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uri"
-            }
+              "pattern": "^https://github\\.com/Tower-of-Power/(games|topemu)/(issues|pull)/[0-9]+(#issuecomment-[0-9]+)?$"
+            },
+            "uniqueItems": true,
+            "description": "Public issues, pull requests or comments that hold the human report."
           },
           "auto_stale": {
             "type": "boolean"
@@ -242,14 +247,17 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "minLength": 1,
+            "maxLength": 81
           },
           "auto_fields": {
             "type": [
               "integer",
               "null"
             ],
-            "minimum": 0
+            "minimum": 0,
+            "maximum": 10000000
           },
           "auto_observed": {
             "type": [
@@ -295,7 +303,99 @@
                 }
               }
             }
+          },
+          "kind": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "What the dump is, when it is not a plain retail release. Optional.",
+            "items": {
+              "enum": [
+                "retail",
+                "aftermarket",
+                "homebrew",
+                "hack",
+                "proto",
+                "demo",
+                "unlicensed"
+              ]
+            }
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "A short remark for the player or the next tester. Optional."
+          },
+          "catalogue": {
+            "type": "string",
+            "pattern": "^https://",
+            "description": "Where the identity was read. Optional."
+          },
+          "base": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The dump that a modification was made from. Optional.",
+            "required": [
+              "title",
+              "sha1",
+              "crc32",
+              "md5",
+              "size_bytes"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "sha1": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "crc32": {
+                "anyOf": [
+                  {
+                    "const": "pending"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}$"
+                  }
+                ]
+              },
+              "md5": {
+                "anyOf": [
+                  {
+                    "const": "pending"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  }
+                ]
+              },
+              "size_bytes": {
+                "anyOf": [
+                  {
+                    "const": "pending"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                ]
+              }
+            }
           }
+        },
+        "dependentRequired": {
+          "issue_number": [
+            "issue_url"
+          ],
+          "issue_url": [
+            "issue_number"
+          ]
         }
       }
     }

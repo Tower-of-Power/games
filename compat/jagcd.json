@@ -1,5 +1,50 @@
 {
+  "games": {
+    "b48271c4828423a69f22580c9e642687bd9eb417": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://redump.info/disc/64389",
+      "crc32": "pending",
+      "evidence": [],
+      "human_build": null,
+      "md5": "pending",
+      "regions": [
+        "usa"
+      ],
+      "serial": "J9069E",
+      "size_bytes": "pending",
+      "state": "untested",
+      "tested_by": [],
+      "title": "Myst (USA)",
+      "updated_at": "2026-12-22T10:25:00Z"
+    },
+    "db62deef7f2b8636b9d984b7085755c8a193aa25": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://redump.info/disc/64385",
+      "crc32": "pending",
+      "evidence": [],
+      "human_build": null,
+      "md5": "pending",
+      "regions": [
+        "usa"
+      ],
+      "serial": "J9017E",
+      "size_bytes": "pending",
+      "state": "untested",
+      "tested_by": [],
+      "title": "Battle Morph (USA)",
+      "updated_at": "2026-12-22T10:24:59Z"
+    }
+  },
   "schema_version": 1,
-  "system": "jagcd",
-  "games": {}
+  "system": "jagcd"
 }

@@ -40,9 +40,11 @@ The hashes are placeholders for documentation, never a real listed hack.
 The app will verify base and result hashes and soft-patch in memory; app work is
 not part of this scaffold. No source ROM bytes or private paths belong here.
 
-`game_issue` is the base game compatibility issue, distinct from the hack issue.
-It must exist, carry the matching system label and no `kind:hack` label, and its
-validated `top-identity-v1` body must list `base.sha1`.
+`issue_number` is the issue of the hack and `game_issue` the one of the base game.
+The app needs both numbers, also after the issues are closed. Both dumps need a
+record in `compat/<system>.json`, and `result.sha1` has kind `hack`. A record with
+an issue must have the same number. Hacks of
+different dumps of one game share the `game_issue`.
 
 ## SNES patch declarations
 

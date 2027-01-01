@@ -130,6 +130,11 @@
     "description": "Atari Jaguar CD"
   },
   {
+    "name": "sys:a2600",
+    "color": "1d76db",
+    "description": "sys: a2600 (Atari - 2600; app system id atari.2600)"
+  },
+  {
     "name": "state:perfect",
     "color": "0e8a16",
     "description": "state: perfect"

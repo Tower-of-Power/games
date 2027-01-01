@@ -6,7 +6,7 @@ body:
   - type: textarea
     id: identity
     attributes:
-      label: Game, region, revision, canonical ROM SHA-1 and game issue
+      label: Game, region, revision and canonical ROM SHA-1
     validations:
       required: true
   - type: textarea

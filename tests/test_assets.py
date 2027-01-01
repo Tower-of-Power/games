@@ -34,7 +34,7 @@ class AssetsTests(unittest.TestCase):
     def test_all_systems_empty_and_stable(self):
         first, files = a.collect(self.root)
         self.assertEqual(len(first), 3)
-        self.assertEqual(len(first['media']), 24)
+        self.assertEqual(len(first['media']), 25)
         for systems in first.values():
             self.assertEqual(systems['snes'], dict(schema_version=1, system='snes', games={}))
             self.assertEqual(systems['tdo'], dict(schema_version=1, system='tdo', games={}))
@@ -50,6 +50,20 @@ class AssetsTests(unittest.TestCase):
         (folder / 'media.json').write_text(json.dumps(data))
         with self.assertRaises(Exception):
             a.collect(self.root)
+
+    def test_one_picture_is_enough(self):
+        folder, data = self.media()
+        for keys in ({'front': 'front.png'}, {'title': 'front.png'}, {'screenshots': ['front.png']}):
+            one = {k: v for k, v in data.items() if k not in ('front', 'title')}
+            (folder / 'media.json').write_text(json.dumps(dict(one, **keys)))
+            self.assertIn(H, a.collect(self.root)[0]['media']['md']['games'])
+        (folder / 'media.json').write_text(json.dumps(one))
+        with self.assertRaises(a.jsonschema.ValidationError):
+            a.collect(self.root)
+        index = json.loads((self.root / 'schema/media-index-v1.schema.json').read_text())
+        published = dict(schema_version=1, system='md', games={H: [dict(data=one, url=a.BASE + 'media/md')]})
+        with self.assertRaisesRegex(a.jsonschema.ValidationError, 'non-empty'):
+            a.jsonschema.validate(published, index)
 
     def test_jaguar_cover_reference_exports_metadata_only(self):
         folder = self.root / 'media' / 'jagcd' / H
@@ -164,21 +178,34 @@ sha1 = "''' + hashlib.sha1(payload).hexdigest() + '"\n[base]' + hashes + '[resul
         with self.assertRaisesRegex(ValueError, 'differs from base.sha1'):
             a.collect(self.root)
 
-    def test_game_issue_reference(self):
-        identity = dict(schema_version=1, system='md', hashes=[dict(sha1=H,
-            title='Synthetic', regions=['usa'], serial=None, crc32='0'*8, md5='0'*32, size_bytes=12)])
-        game = dict(labels=[dict(name='sys:gen')], body='<!-- top-identity-v1\n' + json.dumps(identity) + '\n-->')
-        hack = dict(labels=[dict(name='sys:gen'), dict(name='kind:hack')])
-        index = {'hacks': {'md': {'system':'md', 'games': {H: [dict(data=dict(issue_number=1, game_issue=2, base=dict(sha1=H)))]}}}}
-        issues = {1: hack, 2: game}
-        a.validate_issues(index, issues.__getitem__)
-        for invalid in [dict(game, labels=hack['labels']), dict(game, pull_request={}),
-                        dict(game, body='no identity')]:
+    def test_a_hosted_hack_and_its_base_are_compatibility_records(self):
+        R = 'c' * 40
+        index = {'hacks': {'md': {'system': 'md', 'games': {H: [dict(data=dict(
+            issue_number=1, game_issue=2, base=dict(sha1=H), result=dict(sha1=R)))]}}}}
+        good = {H: dict(issue_number=2), R: dict(issue_number=1, kind=['hack'])}
+        a.validate_hacks(index, {'md': {'games': good}})
+        a.validate_hacks(index, {'md': {'games': {H: {}, R: dict(kind=['hack'])}}})  # No open problem in either.
+        for invalid in ({R: good[R]}, {H: good[H]}, dict(good, **{R: dict(issue_number=1)}),
+                        dict(good, **{R: dict(issue_number=3, kind=['hack'])}),
+                        dict(good, **{H: dict(issue_number=2, kind=['hack'])}), dict(good, **{H: dict(issue_number=3)})):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
-                a.validate_issues(index, lambda n: hack if n == 1 else invalid)
-        identity['hashes'][0]['sha1'] = 'b'*40
-        game['body'] = '<!-- top-identity-v1\n' + json.dumps(identity) + '\n-->'
-        with self.assertRaisesRegex(ValueError, 'base.sha1'):
-            a.validate_issues(index, issues.__getitem__)
-        with self.assertRaises(KeyError):
-            a.validate_issues(index, {1: hack}.__getitem__)
+                a.validate_hacks(index, {'md': {'games': invalid}})
+        index['hacks']['md']['games'][H] *= 2
+        with self.assertRaisesRegex(ValueError, 'own issue'):
+            a.validate_hacks(index, {'md': {'games': good}})
+
+    def test_a_capture_is_a_hosted_screenshot_of_the_same_dump(self):
+        R = 'c' * 40
+        media = {'md': {'games': {H: [dict(data=dict(front='cover', screenshots=['game']))]}}}
+        hacks = {'md': {'games': {H: [dict(data=dict(result=dict(sha1=R), screenshots=['hack']))]}}}
+        index = {'media': media, 'hacks': hacks}
+        for digest, capture, valid in ((H, 'game', True), (R, 'hack', True), (H, 'hack', False),
+                                       (R, 'game', False), (H, 'cover', False), (H, 'missing', False)):
+            games = {'md': {'games': {digest: dict(auto_observed=dict(gameplay=dict(capture=capture)))}}}
+            with self.subTest(digest=digest, capture=capture):
+                if valid:
+                    a.validate_captures(index, games)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'hosted screenshot'):
+                        a.validate_captures(index, games)
+        a.validate_captures(index, {'md': {'games': {H: dict(auto_observed=None)}}})

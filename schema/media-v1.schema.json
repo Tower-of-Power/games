@@ -5,8 +5,6 @@
     "schema_version",
     "source",
     "permission",
-    "front",
-    "title",
     "screenshots"
   ],
   "properties": {
@@ -49,5 +47,24 @@
       "pattern": "^[A-Za-z0-9_.-]+\\.png$"
     }
   },
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "required": [
+        "front"
+      ]
+    },
+    {
+      "required": [
+        "title"
+      ]
+    },
+    {
+      "properties": {
+        "screenshots": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
 }

@@ -1,5 +1,190 @@
 {
+  "games": {
+    "20ddf412e42a50d526cbbb6411bf0ec4516db283": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "5e2cdbc0",
+      "evidence": [],
+      "human_build": null,
+      "md5": "3a5878ea3f391174becc37b037318804",
+      "note": "Catalogue file: Doom (World).j64.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4194304,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Doom (World)",
+      "updated_at": "2026-12-22T10:24:57Z"
+    },
+    "3828d2f953224d06b5fe7ab3644d6a75fdfe79e3": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "6b2b95ad",
+      "evidence": [],
+      "human_build": null,
+      "md5": "602bc9953d3737b1ba52b2a0d9932f7c",
+      "note": "Catalogue file: Tempest 2000 (World).j64.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Tempest 2000 (World)",
+      "updated_at": "2026-12-22T10:24:55Z"
+    },
+    "42e3db28e5477e0d18b1d390338e8ddb1d667498": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "4ca68830",
+      "evidence": [],
+      "human_build": null,
+      "md5": "1e3b7dfe15e4911bb7331f352eed3c33",
+      "note": "Catalogue file: Doom (World).rom.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4186112,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Doom (World)",
+      "updated_at": "2026-12-22T10:24:57Z"
+    },
+    "563b42d2de68ed02a7e420b957709e56921b5baa": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "f5221fca",
+      "evidence": [],
+      "human_build": null,
+      "md5": "59acf9110ba6a047abb872970a33ce68",
+      "note": "Catalogue file: Tempest 2000 (World).rom.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2088960,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Tempest 2000 (World)",
+      "updated_at": "2026-12-22T10:24:55Z"
+    },
+    "86fd0c17c4f115cf19b96f9986446b9fc0e7da60": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "3eaecb25",
+      "evidence": [],
+      "human_build": null,
+      "md5": "15d9864ce22a8786151928f5bf613b7b",
+      "note": "Catalogue file: Alien vs Predator (World).rom.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4186112,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Alien vs Predator (World)",
+      "updated_at": "2026-12-22T10:24:56Z"
+    },
+    "d22912992fd966365a1221886e0fc5303ef04a59": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "a9f8a00e",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c0ebfa0c65145bc59ca3bad632d85a39",
+      "note": "Catalogue file: Rayman (World).j64.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4194304,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Rayman (World)",
+      "updated_at": "2026-12-22T10:24:58Z"
+    },
+    "f08d137651648cd96dd9b5272eb085d0a796437a": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "bd551765",
+      "evidence": [],
+      "human_build": null,
+      "md5": "8dc681817983a3d7bd889e22c40e0278",
+      "note": "Catalogue file: Rayman (World).rom.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4186112,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Rayman (World)",
+      "updated_at": "2026-12-22T10:24:58Z"
+    },
+    "fd8c89250ebc1e403838b2e589d1f69e3fe2fe02": {
+      "auto_build": null,
+      "auto_class": null,
+      "auto_fields": null,
+      "auto_observed": null,
+      "auto_stale": false,
+      "auto_version": null,
+      "catalogue": "https://github.com/libretro/libretro-database/blob/c6f7d24ccfaa0c5b39014ba2bce9fb67ef3ae7e7/metadat/no-intro/Atari%20-%20Jaguar.dat",
+      "crc32": "dc187f82",
+      "evidence": [],
+      "human_build": null,
+      "md5": "96bc77cfd1b2df85b5e6ae05594e74b0",
+      "note": "Catalogue file: Alien vs Predator (World).j64.",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4194304,
+      "state": "untested",
+      "tested_by": [],
+      "title": "Alien vs Predator (World)",
+      "updated_at": "2026-12-22T10:24:56Z"
+    }
+  },
   "schema_version": 1,
-  "system": "jag",
-  "games": {}
+  "system": "jag"
 }
