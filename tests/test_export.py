@@ -84,6 +84,7 @@ class CompatTests(unittest.TestCase):
         good = swept(state='ingame', auto_observed=observed(gameplay=gameplay))
         self.load(good)
         self.rejects(dict(good, auto_build='a' * 8), 'gameplay requires')
+        self.rejects(dict(good, auto_observed=observed(gameplay=dict(gameplay, configuration=' '))), 'gameplay requires')
         self.rejects(dict(good, auto_observed=observed(picture=False, gameplay=gameplay)), 'gameplay requires')
         self.rejects(dict(good, auto_fields=0, state='nothing'), 'gameplay requires')
         for bad in ({'capture': CAPTURE}, {'configuration': 'x'}, dict(gameplay, capture='/private/fight.png')):

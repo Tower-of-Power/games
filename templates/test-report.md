@@ -19,11 +19,11 @@
 - Native gameplay capture URL (required for AI ingame; no ROM or private path):
 - Gameplay configuration and positive field count (required for AI ingame):
 - Suggested evidenced state:
-- Recorded full-playthrough evidence (required for AI playable/perfect):
+- Full-playthrough evidence (human result, required for playable/perfect):
 
 Never attach ROMs or BIOS, disc images, dumps, assets, raw logs or private paths.
 Missing CRC32/MD5/size: say pending and add a TODO; do not mass-download.
 Hacks, recolors, translations and other modifications never share the issue of the
 original game. List good dump hashes and note a known bad dump explicitly.
 AI sets only evidenced state: a short sweep without a title/Start check is at most
-loads (boot failure: nothing); playable/perfect needs a recorded full playthrough.
+loads (boot failure: nothing); playable/perfect needs a human result.

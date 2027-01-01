@@ -32,10 +32,9 @@ AI tests set **only the state actually evidenced**, with version/commit, fields
 run, configuration and observed signals in the record. The current 2,700-field
 sweep did not check a title screen or Start response: it establishes `loads` when
 execution begins, or `nothing` for a boot failure. `intro` requires an actual
-verified title/menu or Start response. AI may use `playable` or `perfect` **only
-with recorded evidence of a full playthrough** (for example a public playthrough
-video), not from screenshots, audio activity, frame counts or `auto:runs`.
-The validator intentionally rejects a short sweep that claims gameplay or completion. `tested-by:human` identifies human evidence, not perfection.
+verified title/menu or Start response. `ingame` is the most that an AI test can
+claim. It requires a hosted screenshot of that dump. `playable` and `perfect`
+require a human result. `tested-by:human` identifies human evidence, not perfection.
 
 Raw source classes are retained in the records. The matching issue labels map
 `ok`/`hypotheses` to `auto:runs`, `stuck` to `auto:stuck-boot`, `no_picture` to

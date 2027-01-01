@@ -9,7 +9,7 @@ body:
   - type: textarea
     id: identity
     attributes:
-      label: Base game issue, region, revision and canonical base ROM SHA-1
+      label: Base game, region, revision and canonical base ROM SHA-1
     validations:
       required: true
   - type: input

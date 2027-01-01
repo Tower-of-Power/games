@@ -104,8 +104,29 @@ def collect(root=ROOT):
     return result, files
 
 
+def validate_captures(indices, compatibility):
+    """A gameplay capture is a hosted picture of the same dump."""
+    captures = {system: {} for system in compatibility}
+    for kind in ('media', 'hacks'):
+        for system, snapshot in indices[kind].items():
+            for digest, entries in snapshot['games'].items():
+                for data in (entry['data'] for entry in entries):
+                    dump = data['result']['sha1'] if kind == 'hacks' else digest
+                    for picture in data.get('screenshots', []):
+                        captures[system][picture] = dump
+    for system, snapshot in compatibility.items():
+        for digest, game in snapshot['games'].items():
+            gameplay = (game['auto_observed'] or {}).get('gameplay')
+            require(gameplay is None or captures[system].get(gameplay['capture']) == digest,
+                    f'{system} {digest}: the capture is not a hosted screenshot of this dump')
+
+
 def validate_hacks(indices, compatibility):
-    """A hosted hack and its base game are both compatibility records with their own issue."""
+    """A hosted hack and its base game are both compatibility records.
+
+    The numbers in hack.toml are identifiers that the app needs. A record has an
+    issue only while the game has a problem, and then it is the same number.
+    """
     seen_issues = set()
     for system, snapshot in indices['hacks'].items():
         games = compatibility[system]['games']
@@ -116,11 +137,12 @@ def validate_hacks(indices, compatibility):
                 require(number not in seen_issues, 'each hack needs its own issue')
                 seen_issues.add(number)
                 hack = games.get(data['result']['sha1'], {})
-                require(hack.get('issue_number') == number and 'hack' in hack.get('kind', []),
-                        'result.sha1 requires a compatibility record of kind hack with issue_number')
-                base = games.get(data['base']['sha1'], {})
-                require(base.get('issue_number') == data['game_issue'] != number and 'hack' not in base.get('kind', []),
-                        'base.sha1 requires a compatibility record with game_issue')
+                require('hack' in hack.get('kind', []) and hack.get('issue_number', number) == number,
+                        'result.sha1 requires a compatibility record of kind hack, without another issue')
+                base = games.get(data['base']['sha1'])
+                require(base is not None and 'hack' not in base.get('kind', [])
+                        and base.get('issue_number', data['game_issue']) == data['game_issue'] != number,
+                        'base.sha1 requires a compatibility record of a game, without another issue')
 
 
 def main():
@@ -128,7 +150,9 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     indices, files = collect()  # No output until all assets validate.
-    validate_hacks(indices, compat.load())
+    records = compat.load()
+    validate_hacks(indices, records)
+    validate_captures(indices, records)
     for kind, systems in indices.items():
         folder = args.output / 'index' / kind
         folder.mkdir(parents=True, exist_ok=True)

@@ -51,8 +51,7 @@ screen, Start response or playthrough. It therefore establishes at most
 `state:intro` only with an actual title/Start check. AI may claim `ingame` with a full commit, positive field count, configuration
 and a public native capture reference showing gameplay in `observed.gameplay`.
 Without gameplay evidence, a title/Start check establishes at most `intro`.
-The current automated contract rejects playable/perfect; a future contract
-would require a recorded full playthrough. Image/audio detection and
+The automated contract rejects playable/perfect: they need a human result. Image/audio detection and
 `auto:runs` alone never prove playability.
 
 `tested-by:ai` and `tested-by:human` may coexist. They identify who tested; they

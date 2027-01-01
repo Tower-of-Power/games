@@ -41,8 +41,9 @@ The app will verify base and result hashes and soft-patch in memory; app work is
 not part of this scaffold. No source ROM bytes or private paths belong here.
 
 `issue_number` is the issue of the hack and `game_issue` the one of the base game.
-Both dumps need a record in `compat/<system>.json`: `result.sha1` with kind `hack`
-and `issue_number`, and `base.sha1` with `game_issue` as its `issue_number`. Hacks of
+The app needs both numbers, also after the issues are closed. Both dumps need a
+record in `compat/<system>.json`, and `result.sha1` has kind `hack`. A record with
+an issue must have the same number. Hacks of
 different dumps of one game share the `game_issue`.
 
 ## SNES patch declarations

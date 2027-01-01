@@ -78,6 +78,7 @@ def validate_game(game):
     if automated and 'gameplay' in game['auto_observed']:
         require(len(game['auto_build']) == 40 and game['auto_fields'] > 0 and game['auto_observed']['picture'],
                 'gameplay requires commit, fields and picture')
+        require(game['auto_observed']['gameplay']['configuration'].strip(), 'gameplay requires a configuration')
 
     human = game['human_build'] is not None
     require(human == bool(game['evidence']), 'a human result requires a full commit and evidence')

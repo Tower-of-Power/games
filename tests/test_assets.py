@@ -180,10 +180,28 @@ sha1 = "''' + hashlib.sha1(payload).hexdigest() + '"\n[base]' + hashes + '[resul
             issue_number=1, game_issue=2, base=dict(sha1=H), result=dict(sha1=R)))]}}}}
         good = {H: dict(issue_number=2), R: dict(issue_number=1, kind=['hack'])}
         a.validate_hacks(index, {'md': {'games': good}})
-        for invalid in ({R: good[R]}, {H: good[H]}, dict(good, **{H: {}}), dict(good, **{R: dict(issue_number=1)}),
+        a.validate_hacks(index, {'md': {'games': {H: {}, R: dict(kind=['hack'])}}})  # No open problem in either.
+        for invalid in ({R: good[R]}, {H: good[H]}, dict(good, **{R: dict(issue_number=1)}),
+                        dict(good, **{R: dict(issue_number=3, kind=['hack'])}),
                         dict(good, **{H: dict(issue_number=2, kind=['hack'])}), dict(good, **{H: dict(issue_number=3)})):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 a.validate_hacks(index, {'md': {'games': invalid}})
         index['hacks']['md']['games'][H] *= 2
         with self.assertRaisesRegex(ValueError, 'own issue'):
             a.validate_hacks(index, {'md': {'games': good}})
+
+    def test_a_capture_is_a_hosted_screenshot_of_the_same_dump(self):
+        R = 'c' * 40
+        media = {'md': {'games': {H: [dict(data=dict(front='cover', screenshots=['game']))]}}}
+        hacks = {'md': {'games': {H: [dict(data=dict(result=dict(sha1=R), screenshots=['hack']))]}}}
+        index = {'media': media, 'hacks': hacks}
+        for digest, capture, valid in ((H, 'game', True), (R, 'hack', True), (H, 'hack', False),
+                                       (R, 'game', False), (H, 'cover', False), (H, 'missing', False)):
+            games = {'md': {'games': {digest: dict(auto_observed=dict(gameplay=dict(capture=capture)))}}}
+            with self.subTest(digest=digest, capture=capture):
+                if valid:
+                    a.validate_captures(index, games)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'hosted screenshot'):
+                        a.validate_captures(index, games)
+        a.validate_captures(index, {'md': {'games': {H: dict(auto_observed=None)}}})

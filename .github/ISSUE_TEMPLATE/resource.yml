@@ -7,7 +7,7 @@ body:
   - type: textarea
     id: identity
     attributes:
-      label: System, game, canonical ROM SHA-1 and existing issue
+      label: System, game and canonical ROM SHA-1
       description: For NES / Famicom use `sys:nes`. For Famicom Disk System use `sys:fds`. For the PC Engine family use `sys:pce`, `sys:sgx` (SuperGrafx), `sys:pcecd` or `sys:ldrom2`. For PC-FX use `sys:pcfx`. For Game Boy Advance use `sys:gba`. For Jaguar use `sys:jag`; for Jaguar CD use `sys:jagcd`.
     validations:
       required: true
