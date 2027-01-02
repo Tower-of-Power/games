@@ -1342,10 +1342,8 @@
       "crc32": "a0c26f9b",
       "evidence": [],
       "human_build": null,
-      "issue_number": 70,
-      "issue_url": "https://github.com/Tower-of-Power/games/issues/70",
       "md5": "b3edf9ad99cbd433c8e62836f32092ec",
-      "note": "Stops when the player saves: the game expects a larger flash chip than TopEmu gives it.",
+      "note": "The save, and \"continue\" after the emulator is closed and opened again, were checked on TopEmu 3ff345088. Older builds stop at the save.",
       "regions": [
         "japan"
       ],
@@ -1356,7 +1354,7 @@
         "ai"
       ],
       "title": "Pachi-Slot Aruze Oukoku Pocket - Hanabi (Japan) (v05)",
-      "updated_at": "2027-01-02T11:07:56Z"
+      "updated_at": "2027-01-02T12:30:24Z"
     },
     "9f420d0a7cc1115f60bda1c0916247935118ce98": {
       "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
