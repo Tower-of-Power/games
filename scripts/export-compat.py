@@ -13,11 +13,16 @@ import re
 import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
+# Systems that the app asks for and that have no record yet. A system leaves this
+# list when README.md says how to hash its games.
+RESERVED = ('a52', 'a78', 'a8', 'arcade', 'channelf', 'coleco', 'cps_changer', 'dc', 'fds',
+            'gamecom', 'gb', 'gbc', 'intv', 'lynx', 'marty', 'n64', 'nes', 'ngcd', 'odyssey',
+            'odyssey2', 'pippin', 'psx', 'pyuta', 'saturn', 'sc', 'tvboy', 'vb', 'wswan')
 SYSTEMS = ('md', '32x', 'mcd', 'sms', 'gg', 'sg1000', '32x-cd', 'mega-ld', 'gen-msu',
            'gen-mdplus', 'full-tower', 'neogeo', 'ngp', 'ngpc', 'snes', 'tdo', 'pce', 'sgx',
-           'pcecd', 'ldrom2', 'pcfx', 'gba', 'jag', 'jagcd', 'a2600')
+           'pcecd', 'ldrom2', 'pcfx', 'gba', 'jag', 'jagcd', 'a2600', *RESERVED)
 # Systems whose games have no defined identity hash yet.
-NO_IDENTITY = {'mcd', '32x-cd', 'mega-ld', 'ldrom2', 'pcfx', 'neogeo'}
+NO_IDENTITY = {'mcd', '32x-cd', 'mega-ld', 'ldrom2', 'pcfx', 'neogeo', *RESERVED}
 REPO = 'Tower-of-Power/games'
 URL = f'https://github.com/{REPO}/issues/'
 AUTO = ('auto_class', 'auto_build', 'auto_version', 'auto_fields', 'auto_observed')
@@ -128,9 +133,13 @@ def load(folder=ROOT / 'compat'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, help='site folder to write; omit it to only validate')
-    parser.add_argument('--format', action='store_true', help='rewrite compat/ in the canonical format first')
+    parser.add_argument('--format', action='store_true', help='add the missing systems and rewrite compat/ in the canonical format first')
     args = parser.parse_args()
     if args.format:
+        for system in SYSTEMS:
+            path = ROOT / 'compat' / f'{system}.json'
+            if not path.exists():
+                path.write_text(text({'schema_version': 1, 'system': system, 'games': {}}))
         for path in sorted((ROOT / 'compat').glob('*.json')):
             path.write_text(text(json.loads(path.read_text(), object_pairs_hook=unique)))
     snapshots = load()  # Validate everything before touching output.

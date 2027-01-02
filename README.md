@@ -26,7 +26,7 @@ Remove revision/version, language and other parenthesized flags from the title.
 Every index has `schema_version`, `system`, and `games` keyed by full SHA-1;
 asset indices map each hash to an array of `{data, url}` source records. See
 [schema/](schema/) for contracts for parsed TOML, media metadata and JSON exports.
-All twenty-five systems publish all four endpoints, including empty indices.
+All fifty-three systems publish all four endpoints, including empty indices.
 
 **Never attach ROMs or BIOS.** Do not upload disc images, dumps, extracted assets,
 raw logs, private paths or links to private reports. Curated box art, native
@@ -104,7 +104,7 @@ Stable endpoint: `https://tower-of-power.github.io/games/compat/<system>.json`.
 Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase,
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
-suffix. All twenty-five hardware profiles have an endpoint. Disc identity is not yet
+suffix. All fifty-three hardware profiles have an endpoint. Disc identity is not yet
 defined for `mcd`, `32x-cd`, `mega-ld`, `ldrom2` and `pcfx`, so they remain empty. `neogeo` (SNK - Neo Geo,
 AES and MVS cartridges; the emulator's library id is `snk.neogeo`) is empty too:
 a Neo Geo set is several ROM regions, and its identity is not yet defined.
@@ -157,6 +157,13 @@ SHA-1 (20 bytes). Exclude CUE metadata, subcode, and synthesized gaps.
 The track hashes include pregap sectors stored in the BINs. The key is
 only available after matching and restoring a reviewed session layout.
 See [Jaguar metadata](metadata/README.md).
+
+The systems in `RESERVED` in [export-compat.py](scripts/export-compat.py) are the
+others that the app asks for. They use the app's own keys and stay empty until this
+file says how to hash their games. The checks of a pull request compare this
+repository with [the app's list](https://github.com/Tower-of-Power/topemu/blob/main/crates/top-families/database-systems.txt).
+To add a system, put its key in `RESERVED` and in the `system` list of the four index
+schemas, then run `python3 scripts/export-compat.py --format`, which writes the empty file.
 
 A record may have optional fields. `issue_number` and `issue_url` are present only
 when the game has an issue. `kind` says what the dump is, `note` is a short remark,
