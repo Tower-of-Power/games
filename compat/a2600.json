@@ -9583,11 +9583,15 @@
       "updated_at": "2027-01-02T01:14:17Z"
     },
     "8c249e9eaa83fc6be16039f05ec304efdf987beb": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1296,
+      "auto_fields": 2198,
       "auto_observed": {
-        "audio": false,
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/a2600/8c249e9eaa83fc6be16039f05ec304efdf987beb/play.png",
+          "configuration": "Default options, joystick, start with select, 900 fields; next to stella_libretro 66765f91 with the same input"
+        },
         "picture": true,
         "start_checked": true,
         "title_checked": true
@@ -9603,12 +9607,12 @@
       ],
       "serial": null,
       "size_bytes": 8192,
-      "state": "intro",
+      "state": "ingame",
       "tested_by": [
         "ai"
       ],
       "title": "Artillery Duel (USA)",
-      "updated_at": "2027-01-02T01:14:10Z"
+      "updated_at": "2027-01-02T01:40:15Z"
     },
     "8cf49d43bd62308df788cfacbfcd80e9226c7590": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -10892,11 +10896,15 @@
       "updated_at": "2027-01-02T01:14:09Z"
     },
     "9fa9ed2622d29636f175b8745892dde48a871fd1": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1806,
+      "auto_fields": 1962,
       "auto_observed": {
-        "audio": false,
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/a2600/9fa9ed2622d29636f175b8745892dde48a871fd1/play.png",
+          "configuration": "Default options, paddle, start with reset twice; next to stella_libretro 66765f91 with the same input"
+        },
         "picture": true,
         "start_checked": true,
         "title_checked": true
@@ -10912,12 +10920,12 @@
       ],
       "serial": null,
       "size_bytes": 8448,
-      "state": "intro",
+      "state": "ingame",
       "tested_by": [
         "ai"
       ],
       "title": "Fireball (USA)",
-      "updated_at": "2027-01-02T01:14:12Z"
+      "updated_at": "2027-01-02T01:40:15Z"
     },
     "a08c3eae3368334c937a5e03329782e95f7b57c7": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -11922,9 +11930,13 @@
     "af11f1666d345267196a1c35223727e2ef93483a": {
       "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1297,
+      "auto_fields": 1498,
       "auto_observed": {
-        "audio": false,
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/a2600/af11f1666d345267196a1c35223727e2ef93483a/play.png",
+          "configuration": "Default options, joystick, start with two initials; next to stella_libretro 66765f91 with the same input"
+        },
         "picture": true,
         "start_checked": true,
         "title_checked": true
@@ -11940,12 +11952,12 @@
       ],
       "serial": null,
       "size_bytes": 16384,
-      "state": "intro",
+      "state": "ingame",
       "tested_by": [
         "ai"
       ],
       "title": "Secret Quest (USA)",
-      "updated_at": "2027-01-02T01:14:17Z"
+      "updated_at": "2027-01-02T01:40:15Z"
     },
     "af4d6867a8bc4818fc6bb701a765a3c907feb628": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -12909,11 +12921,15 @@
       "updated_at": "2027-01-02T01:14:15Z"
     },
     "bcec5a66f8dff1a751769626b0fce305fab44ca2": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1297,
+      "auto_fields": 3298,
       "auto_observed": {
         "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/a2600/bcec5a66f8dff1a751769626b0fce305fab44ca2/play.png",
+          "configuration": "Default options, joystick, start with reset, 2000 fields; next to stella_libretro 66765f91 with the same input"
+        },
         "picture": true,
         "start_checked": true,
         "title_checked": true
@@ -12929,12 +12945,12 @@
       ],
       "serial": null,
       "size_bytes": 8192,
-      "state": "intro",
+      "state": "ingame",
       "tested_by": [
         "ai"
       ],
       "title": "Space Shuttle - A Journey into Space (USA)",
-      "updated_at": "2027-01-02T01:14:18Z"
+      "updated_at": "2027-01-02T01:40:15Z"
     },
     "be24b42e3744a81fb217c86c4ed5ce51bff28e65": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -17427,11 +17443,15 @@
       "updated_at": "2027-01-02T01:14:10Z"
     },
     "fcf34450bfd4a36a4a2a277eff0dbe5f1318e97f": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1299,
+      "auto_fields": 3298,
       "auto_observed": {
         "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/a2600/fcf34450bfd4a36a4a2a277eff0dbe5f1318e97f/play.png",
+          "configuration": "Default options, joystick, start with reset, 2000 fields; next to stella_libretro 66765f91 with the same input"
+        },
         "picture": true,
         "start_checked": true,
         "title_checked": true
@@ -17447,12 +17467,12 @@
       ],
       "serial": null,
       "size_bytes": 4096,
-      "state": "intro",
+      "state": "ingame",
       "tested_by": [
         "ai"
       ],
       "title": "World End (USA)",
-      "updated_at": "2027-01-02T01:14:20Z"
+      "updated_at": "2027-01-02T01:40:15Z"
     },
     "fcf5f8a7d6e59a339c2002e3d4084d87deb670fe": {
       "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
