@@ -26,7 +26,7 @@ Remove revision/version, language and other parenthesized flags from the title.
 Every index has `schema_version`, `system`, and `games` keyed by full SHA-1;
 asset indices map each hash to an array of `{data, url}` source records. See
 [schema/](schema/) for contracts for parsed TOML, media metadata and JSON exports.
-All fifty-three systems publish all four endpoints, including empty indices.
+All systems publish all four endpoints, including empty indices.
 
 **Never attach ROMs or BIOS.** Do not upload disc images, dumps, extracted assets,
 raw logs, private paths or links to private reports. Curated box art, native
@@ -104,7 +104,7 @@ Stable endpoint: `https://tower-of-power.github.io/games/compat/<system>.json`.
 Each file contains `schema_version: 1`, `system`, and `games` keyed by lowercase,
 40-character SHA-1. [Contract](schema/compat-v1.schema.json).
 The historical API key `md` maps to label `sys:gen`; other keys match their `sys:`
-suffix. All fifty-three hardware profiles have an endpoint. Disc identity is not yet
+suffix. Every hardware profile has an endpoint. Disc identity is not yet
 defined for `mcd`, `32x-cd`, `mega-ld`, `ldrom2` and `pcfx`, so they remain empty. `neogeo` (SNK - Neo Geo,
 AES and MVS cartridges; the emulator's library id is `snk.neogeo`) is empty too:
 a Neo Geo set is several ROM regions, and its identity is not yet defined.
