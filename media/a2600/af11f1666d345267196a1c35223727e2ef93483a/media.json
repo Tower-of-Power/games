@@ -2,6 +2,8 @@
   "schema_version": 1,
   "permission": "Hosted by maintainer decision (2026-12); rights remain with their owners; removed on rights-holder objection via game issue #6.",
   "source": "Tower of Power native capture, emulator commit db6b0ec2495650d656e359ccb3df0ee650ff0217, Atari 2600, no filters or upscaling.",
-  "screenshots": [],
+  "screenshots": [
+    "play.png"
+  ],
   "title": "title.png"
 }
