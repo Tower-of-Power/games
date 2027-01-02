@@ -1599,7 +1599,7 @@
         "ai"
       ],
       "title": "Xenophobe (USA)",
-      "updated_at": "2027-01-02T01:14:20Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "1637b6b9cd1a918339ec054cf95b924e7ce4789a": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -3967,7 +3967,7 @@
         "ai"
       ],
       "title": "Video Life (USA)",
-      "updated_at": "2027-01-02T01:14:20Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "3b93a34ba2a6b7db387ea588c48d939eee5d71a1": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -4479,7 +4479,7 @@
         "ai"
       ],
       "title": "MegaBoy (USA)",
-      "updated_at": "2027-01-02T01:14:14Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "46aabde3074acded8890a2efa5586d6b8bd76b5d": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -4863,7 +4863,7 @@
         "ai"
       ],
       "title": "Ghost Manor (USA)",
-      "updated_at": "2027-01-02T01:14:13Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "4bd87ba8b3b6d7850e3ea41b4d494c3b12659f27": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -6014,7 +6014,7 @@
         "ai"
       ],
       "title": "Berzerk (World) (Enhanced Edition)",
-      "updated_at": "2027-01-02T01:14:10Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "5b2742281fea96ab6a3a2f30e676352bcf424390": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -6495,7 +6495,7 @@
         "ai"
       ],
       "title": "Death Trap (USA)",
-      "updated_at": "2027-01-02T01:14:11Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "600e3a32b19b3b164aaafb538b4399eda669845a": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -6530,14 +6530,14 @@
       "updated_at": "2027-01-02T01:14:16Z"
     },
     "609c20365c3a71ce45cb277c66ec3ce6b2c50980": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1298,
+      "auto_fields": 1671,
       "auto_observed": {
         "audio": true,
         "gameplay": {
           "capture": "https://tower-of-power.github.io/games/media/a2600/609c20365c3a71ce45cb277c66ec3ce6b2c50980/play.png",
-          "configuration": "Default options, joystick, start with reset; next to stella_libretro 66765f91 with the same input"
+          "configuration": "Default options, joystick, start with one team; next to stella_libretro 66765f91 with the same input"
         },
         "picture": true,
         "start_checked": true,
@@ -6559,7 +6559,7 @@
         "ai"
       ],
       "title": "California Games (USA)",
-      "updated_at": "2027-01-02T01:14:11Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "61a3ebbffa0bfb761295c66e189b62915f4818d9": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -6949,14 +6949,14 @@
       "updated_at": "2027-01-02T01:14:13Z"
     },
     "65f4a708e6af565f1f75d0fbdc8942cb149cf299": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1300,
+      "auto_fields": 2055,
       "auto_observed": {
         "audio": true,
         "gameplay": {
           "capture": "https://tower-of-power.github.io/games/media/a2600/65f4a708e6af565f1f75d0fbdc8942cb149cf299/play.png",
-          "configuration": "Default options, joystick, start with reset; next to stella_libretro 66765f91 with the same input"
+          "configuration": "Default options, joystick, start with one team, run; next to stella_libretro 66765f91 with the same input"
         },
         "picture": true,
         "start_checked": true,
@@ -6978,7 +6978,7 @@
         "ai"
       ],
       "title": "Summer Games (USA)",
-      "updated_at": "2027-01-02T01:14:19Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "6715493dce54b22362741229078815b3360988ae": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -7077,14 +7077,14 @@
       "updated_at": "2027-01-02T01:14:14Z"
     },
     "6850d329e8ab403bdae38850665a2eff91278e92": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1300,
+      "auto_fields": 1683,
       "auto_observed": {
         "audio": true,
         "gameplay": {
           "capture": "https://tower-of-power.github.io/games/media/a2600/6850d329e8ab403bdae38850665a2eff91278e92/play.png",
-          "configuration": "Default options, joystick, start with reset; next to stella_libretro 66765f91 with the same input"
+          "configuration": "Default options, joystick, start with one team; next to stella_libretro 66765f91 with the same input"
         },
         "picture": true,
         "start_checked": true,
@@ -7106,7 +7106,7 @@
         "ai"
       ],
       "title": "Winter Games (USA)",
-      "updated_at": "2027-01-02T01:14:20Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "686427cc47b69980d292d04597270347942773ff": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -11249,14 +11249,14 @@
       "updated_at": "2027-01-02T01:14:11Z"
     },
     "a5917537cf1093aa350903d85d9e271e8a11d2cf": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1297,
+      "auto_fields": 1885,
       "auto_observed": {
         "audio": true,
         "gameplay": {
           "capture": "https://tower-of-power.github.io/games/media/a2600/a5917537cf1093aa350903d85d9e271e8a11d2cf/play.png",
-          "configuration": "Default options, joystick, start with reset; next to stella_libretro 66765f91 with the same input"
+          "configuration": "Default options, joystick, start with start game; next to stella_libretro 66765f91 with the same input"
         },
         "picture": true,
         "start_checked": true,
@@ -11278,7 +11278,7 @@
         "ai"
       ],
       "title": "Pick 'n' Pile (Europe)",
-      "updated_at": "2027-01-02T01:14:16Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "a61be3702437b5d16e19c0d2cd92393515d42f23": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -12630,7 +12630,7 @@
         "ai"
       ],
       "title": "Quadrun (USA)",
-      "updated_at": "2027-01-02T01:14:16Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "b96c7a509bf610f61f82377bfd506db3dba2b423": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -14710,7 +14710,7 @@
         "ai"
       ],
       "title": "Tooth Protectors (USA)",
-      "updated_at": "2027-01-02T01:14:19Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "d83c740d2968343e6401828d62f58be6aea8e858": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -15423,14 +15423,14 @@
       "updated_at": "2027-01-02T01:14:11Z"
     },
     "e2cd8996c1cf929e29130690024d1ec23d3b0bde": {
-      "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
+      "auto_build": "db6b0ec2495650d656e359ccb3df0ee650ff0217",
       "auto_class": "ok",
-      "auto_fields": 1296,
+      "auto_fields": 1426,
       "auto_observed": {
         "audio": true,
         "gameplay": {
           "capture": "https://tower-of-power.github.io/games/media/a2600/e2cd8996c1cf929e29130690024d1ec23d3b0bde/play.png",
-          "configuration": "Default options, joystick, start with reset; next to stella_libretro 66765f91 with the same input"
+          "configuration": "Default options, joystick, start with reset, fire; next to stella_libretro 66765f91 with the same input"
         },
         "picture": true,
         "start_checked": true,
@@ -15452,7 +15452,7 @@
         "ai"
       ],
       "title": "Yars' Revenge (USA)",
-      "updated_at": "2027-01-02T01:14:20Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "e2e8750b8856dd44d914c43a7d277188cc148e5c": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -16317,7 +16317,7 @@
         "ai"
       ],
       "title": "Great Escape (USA)",
-      "updated_at": "2027-01-02T01:14:13Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "ef0a7ecfe8f3b5d1e67a736552a0cdc472803be9": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
@@ -17312,7 +17312,7 @@
         "ai"
       ],
       "title": "Dark Chambers (USA)",
-      "updated_at": "2027-01-02T01:14:11Z"
+      "updated_at": "2027-01-02T01:57:47Z"
     },
     "fbe7a78764407743b43a91136903ede65306f4e7": {
       "auto_build": "68d8fca33645a14e054267d706dafa807654a12e",
