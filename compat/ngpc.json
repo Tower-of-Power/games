@@ -1,5 +1,2359 @@
 {
-  "games": {},
+  "games": {
+    "030a59f990e96649001582be2d5acc9af18424fe": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9182,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/030a59f990e96649001582be2d5acc9af18424fe/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "a52e1c82",
+      "evidence": [],
+      "human_build": null,
+      "md5": "2fd2ffa3e15e05fc4512a10d98fbdd95",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Mezase! Kanji Ou (Japan)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "0806e4a0cff55180e158c9af0060fac17ee9243a": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9200,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/0806e4a0cff55180e158c9af0060fac17ee9243a/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "682a7a7b",
+      "evidence": [],
+      "human_build": null,
+      "md5": "dd285dbdb0e46a1b0e8ea9a5d840e070",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4194304,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "SNK vs. Capcom - The Match of the Millennium (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "09a74b42ef9b63aca675aead5854512ad0b585a1": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7522,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/09a74b42ef9b63aca675aead5854512ad0b585a1/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "b02c2be7",
+      "evidence": [],
+      "human_build": null,
+      "md5": "08922d2bdc6c80d56ddf50836ccad77c",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "SNK Gals' Fighters (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "0abdf64dd402a8192b0af8127a6ee214173dfe3c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9202,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/0abdf64dd402a8192b0af8127a6ee214173dfe3c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "ef75081b",
+      "evidence": [],
+      "human_build": null,
+      "md5": "0c38b2d5d1a2be15d6c15c6b16b7bc98",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Dive Alert - Matt's Version (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "0d137a2cac0a03ab55dfeb4dbaf3929477cfb5d0": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9987,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/0d137a2cac0a03ab55dfeb4dbaf3929477cfb5d0/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "e79dc5b3",
+      "evidence": [],
+      "human_build": null,
+      "md5": "cef050e2591435a5c41ff851afa55a82",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Mystery Bonus - Pocket Casino Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "20e7bb3b4eafca79fe0fd78e7f6e66d979be0502": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9921,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/20e7bb3b4eafca79fe0fd78e7f6e66d979be0502/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "7f919dde",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c5ca3eb8f6cdb6c53a56c08671b5450d",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Memories Off - Pure (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "2507d1bdeb67bdb6379424817707693549efb487": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9185,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/2507d1bdeb67bdb6379424817707693549efb487/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "8d0610ac",
+      "evidence": [],
+      "human_build": null,
+      "md5": "df694e1f69ded1df68a4ac52a13fb44a",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Puzzle Link (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "25d507f2aec336fcfcd8c8e6dfdb753e3abb351d": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9178,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/25d507f2aec336fcfcd8c8e6dfdb753e3abb351d/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "1273b10e",
+      "evidence": [],
+      "human_build": null,
+      "md5": "11d8b930b69b5305757d6aec331023a9",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Delta Warp (Japan) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "2a95ab1fe62b6a9dc30a05131ad212ba2de5c3cd": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7532,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/2a95ab1fe62b6a9dc30a05131ad212ba2de5c3cd/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "80ce137b",
+      "evidence": [],
+      "human_build": null,
+      "md5": "3bcc1c9ef59a75e3c2e6b49be6b84bab",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "SNK vs. Capcom - Card Fighters' Clash - Capcom Version (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "2b5d9628b7b5911f90c28321227d47a527a719ea": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9186,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/2b5d9628b7b5911f90c28321227d47a527a719ea/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "c2ee1ee5",
+      "evidence": [],
+      "human_build": null,
+      "md5": "62347264d918559a95034be7cea8756d",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pocket Love - if (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "2c4fc8594f8ba2bf39e62fe8bcb79fc2df5a83b6": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9179,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/2c4fc8594f8ba2bf39e62fe8bcb79fc2df5a83b6/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "ccbcfda7",
+      "evidence": [],
+      "human_build": null,
+      "md5": "ebc0e8c33d1a5e5be5457ad988233feb",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "SNK vs. Capcom - Card Fighters 2 - Expand Edition (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "308361297bd28ebb8fb60713ae5e00cee514415c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9206,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/308361297bd28ebb8fb60713ae5e00cee514415c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "e0e853dd",
+      "evidence": [],
+      "human_build": null,
+      "md5": "1222a2eca8db9b54f044fa2fe2f50a61",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Turf Masters (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "34ebc515977c099032fc66ff477674b945326fc8": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 10068,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/34ebc515977c099032fc66ff477674b945326fc8/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "4760564a",
+      "evidence": [],
+      "human_build": null,
+      "md5": "62374e839f4f7023d3eba2a6df1cc90a",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Derby Champ Daiyosou (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "3b102e32fccf8ff389c508be55517368d56b144f": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7528,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/3b102e32fccf8ff389c508be55517368d56b144f/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "b073d601",
+      "evidence": [],
+      "human_build": null,
+      "md5": "d91fd1c6c941bc2bde4ada3580fe408f",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Bust-A-Move Pocket (USA)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "3dd183d9b2bdf358d604331fd78de423de287160": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7513,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/3dd183d9b2bdf358d604331fd78de423de287160/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "c9b55e6b",
+      "evidence": [],
+      "human_build": null,
+      "md5": "0e80317aa0d68e769a4a20019a8eb4bd",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - Azteca (Japan) (v06)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "3e3e625852ac4997d3e3739e59c16e9a74f40f19": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7511,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/3e3e625852ac4997d3e3739e59c16e9a74f40f19/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "90732d53",
+      "evidence": [],
+      "human_build": null,
+      "md5": "7c262a2c6390445170d0bf83290c939c",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Shanghai Mini (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "42717bda4f505083d51108fecd5aa37b08e904cb": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7512,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/42717bda4f505083d51108fecd5aa37b08e904cb/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "7712f82d",
+      "evidence": [],
+      "human_build": null,
+      "md5": "6acfef5fe57d592ea7321e0e440c4ecf",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Magical Drop Pocket (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "48c04c8a261b25a942a9fe68abace8aad9deae23": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9189,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/48c04c8a261b25a942a9fe68abace8aad9deae23/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "e705e30e",
+      "evidence": [],
+      "human_build": null,
+      "md5": "f580078164dc2b8dffb9f38eeec1035d",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Faselei! (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "495199cd783e7cd962eece160dbc238a648c5e39": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7520,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/495199cd783e7cd962eece160dbc238a648c5e39/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "d1434df5",
+      "evidence": [],
+      "human_build": null,
+      "md5": "6f9f680b659369448f01508501c5a709",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Baseball Stars Color - Pocket Sports Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "525b5fe7aa4bbbe767598e96c2a3904a056e702a": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9988,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/525b5fe7aa4bbbe767598e96c2a3904a056e702a/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "0fd6f378",
+      "evidence": [],
+      "human_build": null,
+      "md5": "a4567e247b16d07e9c9085c5b35bd8c9",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Cool Cool Jam (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "57e44ee5168b69fd3b0ede0fe0dda44070e0aad1": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9246,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/57e44ee5168b69fd3b0ede0fe0dda44070e0aad1/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "ba9ca21c",
+      "evidence": [],
+      "human_build": null,
+      "md5": "9b30216da76c9de87caea93f13977396",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Puzzle Link 2 (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "5a881d8124d902b4a98d76362ad62566a86f0aba": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7602,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/5a881d8124d902b4a98d76362ad62566a86f0aba/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "8bd22145",
+      "evidence": [],
+      "human_build": null,
+      "md5": "6123e8a783b146bdcdc6a9fa95abb0bd",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Sonic The Hedgehog - Pocket Adventure (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "5ac794c0f125bfb97efe9cd06c2aca3afdf549ea": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9179,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/5ac794c0f125bfb97efe9cd06c2aca3afdf549ea/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "eeeefd6a",
+      "evidence": [],
+      "human_build": null,
+      "md5": "26d0557d8a465aa8f430d5e4d94c679a",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Densetsu no Ogre Battle Gaiden - Zenobia no Ouji (Japan)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "5c87a9109bb2c7c99f7dd1b9b9a7b807776862b1": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7511,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/5c87a9109bb2c7c99f7dd1b9b9a7b807776862b1/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "58a62fb2",
+      "evidence": [],
+      "human_build": null,
+      "md5": "9b11b2632f926301096a40491042a089",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Samurai Shodown! 2 - Pocket Fighting Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "5d0c956c2175d5af65c6e8595427fb1fea701ada": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 10010,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/5d0c956c2175d5af65c6e8595427fb1fea701ada/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "f1716fdf",
+      "evidence": [],
+      "human_build": null,
+      "md5": "184dc284995dc20ddce599426b9cac7d",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Big Bang Pro Wrestling (Japan) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "62898d43cfc9ace86a53520ecf62abc6b0c404f3": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7514,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/62898d43cfc9ace86a53520ecf62abc6b0c404f3/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "7a2d7635",
+      "evidence": [],
+      "human_build": null,
+      "md5": "ca3e26e2f539dbd35092fa9d7f561aff",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Bikkuriman 2000 - Viva! Pocket Festival! (Japan)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "64467acf90be6931f9aa532ed8e1fd4dc60946c6": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9201,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/64467acf90be6931f9aa532ed8e1fd4dc60946c6/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "83db5772",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c148b30103de704eeed63dfe7a7d6100",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Dive Alert - Becky's Version (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "680a1631120ae3418db9f60b16206e65e4ec9b33": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7513,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/680a1631120ae3418db9f60b16206e65e4ec9b33/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "e0b9aa22",
+      "evidence": [],
+      "human_build": null,
+      "md5": "8b7105aee46be795f1ee0a0f9efdb445",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pocket Tennis Color - Pocket Sports Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "71e1f9bf01680e1566583dc10fc7a5556d6b82f2": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7515,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/71e1f9bf01680e1566583dc10fc7a5556d6b82f2/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "18e692a5",
+      "evidence": [],
+      "human_build": null,
+      "md5": "816b37b41aebe5055d5ef2c079997e7d",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 4194304,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Metal Slug - 2nd Mission (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "72d2b8f19f51b7cd5da18ebe7f3e2c90263c0a0c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 10000,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/72d2b8f19f51b7cd5da18ebe7f3e2c90263c0a0c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "9bc63f27",
+      "evidence": [],
+      "human_build": null,
+      "md5": "269ee4a53a63ec36f996fd9d205513ae",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "King of Fighters R-2 - Pocket Fighting Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "745ced46bb5b7c911dd808a66d3b4fcfeffefa6c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9988,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/745ced46bb5b7c911dd808a66d3b4fcfeffefa6c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "2f6eb991",
+      "evidence": [],
+      "human_build": null,
+      "md5": "279b9bf6ec9b7c473d310cfd6e3cee4d",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Cherry Master Color - Pocket Casino Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "7645e84b645223534002b13ee88e825fada4b80d": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7514,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/7645e84b645223534002b13ee88e825fada4b80d/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "a54ec305",
+      "evidence": [],
+      "human_build": null,
+      "md5": "910591868ba9ac522f151e6d3888fd03",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - Ward of Lights (Japan) (v04)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "7aabe4ce0a81c959625f1a9e254c144893f0e16a": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9194,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/7aabe4ce0a81c959625f1a9e254c144893f0e16a/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "3c010642",
+      "evidence": [],
+      "human_build": null,
+      "md5": "1ca3a6b4e23c51bdab70182c3406e73d",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Rockman - Battle & Fighters (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "7f5446cfe6535db63678d6fc26f598ed3ff73b7f": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7512,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/7f5446cfe6535db63678d6fc26f598ed3ff73b7f/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "346f3c46",
+      "evidence": [],
+      "human_build": null,
+      "md5": "1cbb6692db2357f80691bc7462ed4eae",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - Dekahel 2 (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "80218804eb591e50831d098b5bd213a3586849a5": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7651,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/80218804eb591e50831d098b5bd213a3586849a5/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "22aab454",
+      "evidence": [],
+      "human_build": null,
+      "md5": "1018f765f460588d975c9b4e9385a547",
+      "regions": [
+        "europe",
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Baccarat - Pocket Casino Series (Japan, Europe) (En) (v16)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "8025d09368598951da94f8601729c16972b96830": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7515,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/8025d09368598951da94f8601729c16972b96830/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "dde08335",
+      "evidence": [],
+      "human_build": null,
+      "md5": "89b605a1fc6db5855b432ccc62f9e6e3",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Mizuki Shigeru no Youkai Shashinkan (Japan)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "80b0037ddfb83090f13189b59c486fcd54d3276c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7549,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/80b0037ddfb83090f13189b59c486fcd54d3276c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "c624388f",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c5f81f7d06bec3d921ce55e53060a98f",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Poke Pro Yakyuu (Japan) (v32)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "86d30070b01e822fb042daeb41d6823d4ee6060a": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9180,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/86d30070b01e822fb042daeb41d6823d4ee6060a/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "2ed72635",
+      "evidence": [],
+      "human_build": null,
+      "md5": "57b757bec66c0e53220593b78c63c6c0",
+      "regions": [
+        "europe",
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Cool Boarders Pocket (Japan, Europe) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "8aabdd45ba2b9e24bdcd8e51f6653736257d4644": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9979,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/8aabdd45ba2b9e24bdcd8e51f6653736257d4644/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "77e37bac",
+      "evidence": [],
+      "human_build": null,
+      "md5": "362e9c04ec255225eeb0a9dee8fcac1b",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "King of Fighters, The - Battle de Paradise (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "90104d5917db4cacfd1d0ef8b2b01fea09679a93": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 10015,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/90104d5917db4cacfd1d0ef8b2b01fea09679a93/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "7f1779cd",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c84f675a617df14b1a1bf06f02be773d",
+      "regions": [
+        "europe",
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Dynamite Slugger (Japan, Europe) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "98463a834e3f42dc02662b620e8e66f3856b1d4f": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7524,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/98463a834e3f42dc02662b620e8e66f3856b1d4f/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "95c38985",
+      "evidence": [],
+      "human_build": null,
+      "md5": "a60719b4839dd94bb3a8aa93ce91983d",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo 21 - Pocket Casino Series (World)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "9d30e0c67851bc99e4a77e89e3fbc101b358b458": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9979,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/9d30e0c67851bc99e4a77e89e3fbc101b358b458/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "a0c26f9b",
+      "evidence": [],
+      "human_build": null,
+      "issue_number": 70,
+      "issue_url": "https://github.com/Tower-of-Power/games/issues/70",
+      "md5": "b3edf9ad99cbd433c8e62836f32092ec",
+      "note": "Stops when the player saves: the game expects a larger flash chip than TopEmu gives it.",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - Hanabi (Japan) (v05)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "9f420d0a7cc1115f60bda1c0916247935118ce98": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9419,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/9f420d0a7cc1115f60bda1c0916247935118ce98/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "1f2872ed",
+      "evidence": [],
+      "human_build": null,
+      "md5": "a874c1d95bade2143c0712d22ddbd452",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Shougi no Tatsujin Color (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "a553876c7e04498474f193508effa52c3d59614b": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7520,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/a553876c7e04498474f193508effa52c3d59614b/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "4238a840",
+      "evidence": [],
+      "human_build": null,
+      "md5": "7dc5073a7a3de1c87a69be5941dff1f9",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Last Blade, The - Beyond the Destiny (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "a8bb64f093b418a88e674d9fab62a34fc220ea9f": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7548,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/a8bb64f093b418a88e674d9fab62a34fc220ea9f/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "c0da4fe9",
+      "evidence": [],
+      "human_build": null,
+      "md5": "a6c3369f28558e4a9719dc54d50be713",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "NeoGeo Cup '98 Plus Color - Pocket Sports Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "a99e8aabefd36a5a297fef59e376cf24f8f619f8": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7515,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/a99e8aabefd36a5a297fef59e376cf24f8f619f8/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "8a88c50f",
+      "evidence": [],
+      "human_build": null,
+      "md5": "3c340fe221635ba52aae8adcc8e43758",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - Ohanabi (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "a9d8be97ab7bab1aaa1bedd2ce6914ec7fb8cb85": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7574,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/a9d8be97ab7bab1aaa1bedd2ce6914ec7fb8cb85/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "1bf412f5",
+      "evidence": [],
+      "human_build": null,
+      "md5": "5a2a155706a201a1c0227c7fe671256f",
+      "regions": [
+        "europe"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Fantastic Night Dreams - Cotton (Europe)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "b054fffae64f3c97c6d9fb68dd68ef7c8a92053c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9180,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/b054fffae64f3c97c6d9fb68dd68ef7c8a92053c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "a60582f8",
+      "evidence": [],
+      "human_build": null,
+      "md5": "277ce8138fbf2d493c0478bfdb30e21f",
+      "regions": [
+        "europe"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Evolution - Eternal Dungeons (Europe) (v03)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "b0f3f57c5ad084a009631e7e0fa497451415e73b": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9856,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/b0f3f57c5ad084a009631e7e0fa497451415e73b/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "32dc2aa2",
+      "evidence": [],
+      "human_build": null,
+      "md5": "4bda8b3669c5bbd72266853940d626cb",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Infinity Cure (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "b1ae3d5ee557821fe1be024f8b8bbbf6c8c13290": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9156,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/b1ae3d5ee557821fe1be024f8b8bbbf6c8c13290/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "f029f1c0",
+      "evidence": [],
+      "human_build": null,
+      "md5": "67eda4af4c84c71667d0e0fb7b4c7873",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Kikou Seiki Unitron - Sono Tsuide. Hikari Umareru Chi Yori. (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "b68e7f5f43d35feda39f0c46ebd6baadc942ac4f": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7659,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/b68e7f5f43d35feda39f0c46ebd6baadc942ac4f/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "f20ff9f2",
+      "evidence": [],
+      "human_build": null,
+      "md5": "100f6086bbcd6bccd2ac6f79242f5a87",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Crush Roller (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "b805c908c1bef29c0792a73b6a6a05dd27cc5ff0": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9137,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/b805c908c1bef29c0792a73b6a6a05dd27cc5ff0/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "4da8a1c0",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c86e826c8413c0dc3ad19a63ba6d4d97",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Party Mail (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "b83f713370169e146a1687424ae8ce56b35a23da": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7517,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/b83f713370169e146a1687424ae8ce56b35a23da/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "5d028c99",
+      "evidence": [],
+      "human_build": null,
+      "md5": "f0fdd57f4d1a1470b826082586ead479",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Neo Dragon's Wild - Real Casino Series (World) (En,Ja) (v13)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "bc8be263618601d5967538d125be1d58103ca7b7": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9191,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/bc8be263618601d5967538d125be1d58103ca7b7/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "6df986a3",
+      "evidence": [],
+      "human_build": null,
+      "md5": "99ed127490f9d5d6482d20cc6abc8056",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Ganbare Neo Poke-kun (Kari) (Japan)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "be8f5b4699e5b38f330d4ac02a1507f67544b571": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7534,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/be8f5b4699e5b38f330d4ac02a1507f67544b571/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "a0334549",
+      "evidence": [],
+      "human_build": null,
+      "md5": "a816fc06a864ae3fdcbc72656774fc19",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 4194304,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Densha de Go! 2 on NeoGeo Pocket (Japan)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "c32afc4348a1adbf9f6855b658b5eb5767e7ebcd": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7513,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/c32afc4348a1adbf9f6855b658b5eb5767e7ebcd/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "77caa548",
+      "evidence": [],
+      "human_build": null,
+      "md5": "4fb30b1b905ed1f975efb9a8fceb9a62",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Dark Arms - Beast Buster 1999 (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:53Z"
+    },
+    "c61847bca43c5387d19096a86ef109560d71ca9b": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7512,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/c61847bca43c5387d19096a86ef109560d71ca9b/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "c6e620c3",
+      "evidence": [],
+      "human_build": null,
+      "md5": "07873a332ef8ac5cb5177ee3c304ff2b",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Super Real Mahjong - Premium Collection (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "cdc044d75b38b1e6574f6757723b9899a18dc989": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7521,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/cdc044d75b38b1e6574f6757723b9899a18dc989/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "5ea9559e",
+      "evidence": [],
+      "human_build": null,
+      "md5": "c9c71e905dd74c9b58467c3fa78b3be1",
+      "regions": [
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Puyo Pop (USA) (En,Ja) (v06)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "d33da5587a27344221a4f925867047addaafa97c": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7512,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/d33da5587a27344221a4f925867047addaafa97c/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "e7e5d6e8",
+      "evidence": [],
+      "human_build": null,
+      "md5": "8f3175df433b78dfa1a0663f493e1fea",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Fatal Fury F-Contact - Pocket Fighting Series (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "d705dfa87cf26c8232cf4885f8ae326eb690df59": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7516,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/d705dfa87cf26c8232cf4885f8ae326eb690df59/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "b51c3eba",
+      "evidence": [],
+      "human_build": null,
+      "md5": "05ab35ed7be398072cae34783aa6751a",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Koi Koi Mahjong (Japan) (v0B)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "d7edf6bb3773a5319dfd2a20e204c70e8cc6971e": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9976,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/d7edf6bb3773a5319dfd2a20e204c70e8cc6971e/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "78c21b5e",
+      "evidence": [],
+      "human_build": null,
+      "md5": "66885d788f8474295fccbeba107f2421",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Dokodemo Mahjong (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "db839c56dc849b0f1924a029b4e8104bf8c738cf": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7515,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/db839c56dc849b0f1924a029b4e8104bf8c738cf/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "543dc257",
+      "evidence": [],
+      "human_build": null,
+      "md5": "90dd6442d5bb8f6c51f9e0836ba2b428",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachinko Hisshou Guide - Pocket Parlor (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "df0ccb349c71d2032b02512a645a4fc760bb8834": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7549,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/df0ccb349c71d2032b02512a645a4fc760bb8834/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "d29ec1ba",
+      "evidence": [],
+      "human_build": null,
+      "md5": "054d066ca6ebcf0b0020dbeea2e80762",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Metal Slug - 1st Mission (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "df3da196c01be73b0dea64b86ab27ec7dde5b594": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7512,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/df3da196c01be73b0dea64b86ab27ec7dde5b594/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "1ea69db1",
+      "evidence": [],
+      "human_build": null,
+      "md5": "59c600d2ffe3a44e8cfa96824dc90c8e",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - Delsol 2 (Japan)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "dfb232a527647337d6274ddf9d8b3d94281fd86d": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7532,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/dfb232a527647337d6274ddf9d8b3d94281fd86d/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "94b63a97",
+      "evidence": [],
+      "human_build": null,
+      "md5": "74e8381e94565e21a3197449bb4423bf",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 2097152,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "SNK vs. Capcom - Card Fighters' Clash - SNK Version (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "e1698b96dd37aca3d0b977235234550292baaa74": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9241,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/e1698b96dd37aca3d0b977235234550292baaa74/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "9589f2f2",
+      "evidence": [],
+      "human_build": null,
+      "md5": "48b11e8772b752db938685639b667e2f",
+      "regions": [
+        "europe"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pocket Reversi (Europe) (v03)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "e46aa1eb7c33c2f71bb236d279ca1d7c5d841e74": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7512,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/e46aa1eb7c33c2f71bb236d279ca1d7c5d841e74/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "0a7c32df",
+      "evidence": [],
+      "human_build": null,
+      "md5": "0dbeba28e62ece2e9b08c62890650ff5",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku Pocket - e-CUP (Japan) (v04)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "eb382b818dbbe9d1bcf88c02918ad55bfd520f33": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7599,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/eb382b818dbbe9d1bcf88c02918ad55bfd520f33/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "a9063d9e",
+      "evidence": [],
+      "human_build": null,
+      "md5": "150a9aac914c6491911d8518fdaec01c",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Nige-ron-pa (Japan)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "ec64ab4be669f9860c216151094b9eea898c64b9": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9186,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/ec64ab4be669f9860c216151094b9eea898c64b9/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "21e8cc15",
+      "evidence": [],
+      "human_build": null,
+      "md5": "ac5ad76d5e6614ae576c2c837f0fab1d",
+      "regions": [
+        "world"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pac-Man (World) (En,Ja)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "f4a4264eaf1605086ccbc526f21da222aa6341bf": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 9123,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/f4a4264eaf1605086ccbc526f21da222aa6341bf/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "05fa3eb0",
+      "evidence": [],
+      "human_build": null,
+      "md5": "8b12fec8e96dad41380ab419a216ad08",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Soreike!! Hanafuda Doujou (Japan)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    },
+    "f6f4a7e412eca2235dfdd575cd0df64adaa2f476": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7511,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/f6f4a7e412eca2235dfdd575cd0df64adaa2f476/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "6f2d35e6",
+      "evidence": [],
+      "human_build": null,
+      "md5": "9a58387d2110138dbcb7199e208174da",
+      "regions": [
+        "europe"
+      ],
+      "serial": null,
+      "size_bytes": 524288,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Picture Puzzle (Europe)",
+      "updated_at": "2027-01-02T11:07:55Z"
+    },
+    "fd51a5a649cebfe5692ee498d11c48fd84661dc4": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 7514,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/fd51a5a649cebfe5692ee498d11c48fd84661dc4/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": true
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "96ddfbe3",
+      "evidence": [],
+      "human_build": null,
+      "md5": "8efd3c40988452782e55548f7369a050",
+      "regions": [
+        "japan"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Pachi-Slot Aruze Oukoku - Porcano 2 (Japan)",
+      "updated_at": "2027-01-02T11:07:54Z"
+    },
+    "ff74d5877bf58164419710888923e46b9cfb415e": {
+      "auto_build": "2f875dbf1bb72dd5fe4d28bbb6433962d12ceeb3",
+      "auto_class": "ok",
+      "auto_fields": 10021,
+      "auto_observed": {
+        "audio": true,
+        "gameplay": {
+          "capture": "https://tower-of-power.github.io/games/media/ngpc/ff74d5877bf58164419710888923e46b9cfb415e/play.png",
+          "configuration": "Default options (every cartridge runs on the Color model), real BIOS, one controller; next to mednafen_ngp_libretro 76c21457 with the same input"
+        },
+        "picture": true,
+        "start_checked": true,
+        "title_checked": false
+      },
+      "auto_stale": false,
+      "auto_version": "ngp-bench-1",
+      "crc32": "3807df4f",
+      "evidence": [],
+      "human_build": null,
+      "md5": "f4bbe8cf42074b75c8a911bf7b0562d5",
+      "regions": [
+        "europe",
+        "usa"
+      ],
+      "serial": null,
+      "size_bytes": 1048576,
+      "state": "ingame",
+      "tested_by": [
+        "ai"
+      ],
+      "title": "Biomotor Unitron (USA, Europe)",
+      "updated_at": "2027-01-02T11:07:56Z"
+    }
+  },
   "schema_version": 1,
   "system": "ngpc"
 }
